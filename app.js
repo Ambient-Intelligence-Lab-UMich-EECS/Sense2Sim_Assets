@@ -1,0 +1,172 @@
+/* Sense2Sim · 3D Assets: the asset pack's models in the Sensing World's spaces and rooms.
+   One <model-viewer> is made only when its card comes near the screen, and it is taken away again when the card is far,
+   so the page stays light with 230 models. */
+"use strict";
+(() => {
+  const ICONS = {home:'<path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/>',office:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.5 7V5.5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2V7"/><path d="M3 13h18"/>',classroom:'<rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20l2-4M16 20l-2-4"/><path d="M7 8h6M7 11h4"/>',lab:'<path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.4 15h9.2"/>',hospital:'<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/>',store:'<path d="M3 4h2.2l2.3 11h11l2-8H6.3"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/>',venue:'<rect x="6" y="3" width="12" height="14" rx="3"/><path d="M6 10h12"/><path d="M9 13.5h.01M15 13.5h.01"/><path d="M8.5 21l2-4M15.5 21l-2-4"/>',gallery:'<rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="8.5" r="1.5"/>',gym:'<path d="M6.5 7.5v9M3.5 10v4M17.5 7.5v9M20.5 10v4M6.5 12h11"/>',factory:'<path d="M3 21V12l5 3v-3l5 3v-3l5 3V5h3v16z"/><path d="M7 18h2M12 18h2"/>',warehouse:'<rect x="3" y="12" width="8" height="8"/><rect x="13" y="12" width="8" height="8"/><rect x="8" y="4" width="8" height="8"/>',car:'<path d="M3 16.5v-3.5l2.2-5h13.6l2.2 5v3.5z"/><circle cx="7.5" cy="16.5" r="1.8"/><circle cx="16.5" cy="16.5" r="1.8"/><path d="M4.5 13h15"/>',roadside:'<path d="M8.5 3L4 21M15.5 3L20 21"/><path d="M12 5v2M12 10v3M12 16.5v4"/>',farm:'<path d="M3 21V10l9-6 9 6v11z"/><path d="M9 21v-6h6v6"/><path d="M9 15l6 6M15 15l-6 6"/>',outdoor:'<path d="M12 3a5 5 0 0 1 5 5 3.8 3.8 0 0 1-1.6 7H8.6A3.8 3.8 0 0 1 7 8a5 5 0 0 1 5-5z"/><path d="M12 15v4"/><path d="M3 21c1.5-1 3-1 4.5 0s3 1 4.5 0 3-1 4.5 0 3 1 4.5 0"/>',body:'<circle cx="12" cy="4.5" r="2.2"/><path d="M12 7.5v7.5"/><path d="M6.5 10.5L12 9l5.5 1.5"/><path d="M9 21.5l3-6.5 3 6.5"/>',
+    all: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',
+    other: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>'};
+  const CUBE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>';
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const kb = (b) => (b >= 1e6 ? (b / 1e6).toFixed(1) + " MB" : Math.max(1, Math.round(b / 1e3)) + " KB");
+  const num = (v) => (v >= 10 ? v.toFixed(0) : v >= 1 ? v.toFixed(2) : v.toPrecision(2));
+  const dims = (s) => (s ? `${num(s[0])} × ${num(s[2])} × ${num(s[1])} m` : "");
+  const tri = (n) => (n ? (n >= 1000 ? (n / 1000).toFixed(n >= 100000 ? 0 : 1) + "k" : n) + " triangles" : "");
+  const short = (l) => ({ "CC0-1.0": "CC0", "CC-BY-4.0": "CC BY 4.0" }[l] || l);
+
+  /* theme: the same switch and the same stored choice as the Sensing World */
+  const themeBtn = $("#theme");
+  const nowTheme = () => document.documentElement.dataset.theme || "dark";
+  const showTheme = () => { themeBtn.dataset.now = nowTheme(); themeBtn.setAttribute("aria-label", nowTheme() === "dark" ? "Day" : "Night"); };
+  const flip = () => { const t = nowTheme() === "dark" ? "light" : "dark"; document.documentElement.dataset.theme = t; try { localStorage.setItem("senseweaver-theme", t); } catch (e) {} showTheme(); };
+  themeBtn.addEventListener("click", flip);
+  showTheme();
+
+  let DATA = null, current = "all", query = "", visible = [];
+
+  /* the viewers: made near the screen, removed far from it */
+  const LIVE = new Set();
+  const viewerHTML = (a, big) => `<model-viewer src="${esc(a.file)}" alt="${esc(a.name)}, 3D model" camera-controls auto-rotate auto-rotate-delay="${big ? 1500 : 0}" rotation-per-second="${big ? "18deg" : "24deg"}" interaction-prompt="none" touch-action="pan-y" shadow-intensity="${big ? 0.8 : 0.5}" exposure="1" environment-image="neutral" camera-orbit="35deg 72deg auto" ${big ? 'min-camera-orbit="auto auto 1%"' : ""} interpolation-decay="120"></model-viewer>`;
+  function mount(mv) {
+    if (mv.querySelector("model-viewer")) return;
+    const a = DATA.byId[mv.dataset.id];
+    mv.insertAdjacentHTML("beforeend", viewerHTML(a, false));
+    const el = mv.querySelector("model-viewer");
+    el.addEventListener("load", () => { mv.classList.add("ready"); mv.classList.remove("failed"); }, { once: true });
+    el.addEventListener("error", () => { mv.classList.add("failed"); mv.querySelector(".ph span").textContent = "Could not load"; }, { once: true });
+    LIVE.add(mv);
+  }
+  function unmount(mv) {
+    const el = mv.querySelector("model-viewer");
+    if (el) el.remove();
+    mv.classList.remove("ready");
+    LIVE.delete(mv);
+  }
+  const near = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) mount(e.target); }, { rootMargin: "350px 0px" });
+  const far = new IntersectionObserver((es) => { for (const e of es) if (!e.isIntersecting) unmount(e.target); }, { rootMargin: "1800px 0px" });
+
+  function card(a, i) {
+    const where = current === "all" || query ? `${a.space_name} › ${a.room}` : a.room;
+    return `<article class="card" data-i="${i}">
+      <div class="mv" data-id="${esc(a.id)}"><div class="ph">${CUBE}<span>3D · ${kb(a.bytes)}</span></div>
+        <button type="button" class="open" aria-label="Open ${esc(a.name)} large" title="Open large"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button></div>
+      <div class="info" role="button" tabindex="0" aria-label="Open ${esc(a.name)} large">
+        <b>${esc(a.name)}</b>
+        <span class="where">${esc(where)} · ${dims(a.size_m)}</span>
+        <div class="tags"><span class="tag">${esc(a.source)}</span><span class="tag lic">${esc(short(a.license))}</span><span class="tag">${kb(a.bytes)}</span></div>
+        ${a.license === "CC-BY-4.0" && a.credit ? `<p class="credit">${esc(a.credit)}</p>` : a.author ? `<p class="credit">by ${esc(a.author)}</p>` : ""}
+      </div></article>`;
+  }
+
+  function renderTabs() {
+    const sp = Object.fromEntries(DATA.meta.spaces.map((s) => [s.id, s]));
+    const tile = (id, name, n) => `<button type="button" role="tab" data-id="${id}" aria-selected="${id === current}" title="${esc(name)}"${n ? "" : " disabled"}><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[id] || ICONS.other}</svg><span class="t">${esc(name)}</span><span class="n">${n}</span></button>`;
+    const groups = [["All", [["all", "All", DATA.assets.length]]], ...DATA.meta.groups.map(([g, ids]) => [g, ids.filter((id) => sp[id]).map((id) => [id, sp[id].name, sp[id].count])])];
+    $("#tabs").innerHTML = groups.map(([g, ts]) => `<div class="tab-group" role="presentation"><span class="tg-label">${esc(g)}</span><div class="tg-row" role="tablist">${ts.map((t) => tile(...t)).join("")}</div></div>`).join("");
+  }
+
+  function render() {
+    for (const mv of [...LIVE]) unmount(mv);
+    near.disconnect(); far.disconnect();
+    const q = query.trim().toLowerCase();
+    const terms = q.split(/\s+/).filter(Boolean);
+    const hay = (a) => `${a.name} ${a.id} ${a.space_name} ${a.room} ${a.source} ${a.license} ${a.author || ""} ${a.credit || ""}`.toLowerCase();
+    visible = DATA.assets.filter((a) => (terms.length ? terms.every((t) => hay(a).includes(t)) : current === "all" || a.space === current));
+    const sp = DATA.meta.spaces.find((s) => s.id === current);
+    $("#space-title").textContent = terms.length ? `Search: “${query.trim()}”` : sp ? sp.name : "All spaces";
+    const bytes = visible.reduce((s, a) => s + a.bytes, 0);
+    $("#space-stat").innerHTML = `<b>${visible.length}</b> models · <b>${kb(bytes)}</b>${terms.length ? "" : sp ? ` · ${sp.rooms.filter((r) => r.count).length} rooms` : ` · ${DATA.meta.spaces.length} spaces`}`;
+    // the sections: one per space and room, in the World's order
+    const sec = new Map();
+    visible.forEach((a, i) => { const k = `${a.space}|${a.room}`; if (!sec.has(k)) sec.set(k, []); sec.get(k).push([a, i]); });
+    const many = current === "all" || terms.length;
+    $("#room-chips").innerHTML = [...sec.entries()].map(([k, l]) => { const [s, r] = k.split("|"); const nm = many ? `${DATA.spaceName[s]} › ${r}` : r; return `<a href="#${esc(current)}" data-to="${esc(slug(k))}">${esc(nm)} <small>${l.length}</small></a>`; }).join("");
+    $("#grid").innerHTML = visible.length ? [...sec.entries()].map(([k, l]) => { const [s, r] = k.split("|"); return `<section class="room" id="r-${esc(slug(k))}"><div class="room-h">${many ? `<span class="sp">${esc(DATA.spaceName[s])}</span>` : ""}<h3>${esc(r)}</h3><span class="stat"><b>${l.length}</b> ${l.length === 1 ? "model" : "models"}</span></div><div class="cards">${l.map(([a, i]) => card(a, i)).join("")}</div></section>`; }).join("") : `<p class="empty">No model matches. Try another word.</p>`;
+    for (const mv of document.querySelectorAll("#grid .mv")) { near.observe(mv); far.observe(mv); }
+    for (const b of document.querySelectorAll("#tabs button")) b.setAttribute("aria-selected", String(!terms.length && b.dataset.id === current));
+  }
+
+  /* the large viewer */
+  const dlg = $("#big");
+  let bigI = -1;
+  function openBig(i) {
+    if (!visible.length) return;
+    bigI = (i + visible.length) % visible.length;
+    const a = visible[bigI];
+    $("#big-view").innerHTML = viewerHTML(a, true);
+    const row = (k, v) => (v ? `<div><span class="k">${k}</span><span>${v}</span></div>` : "");
+    $("#big-side").innerHTML = `<h2>${esc(a.name)}</h2>
+      <div class="rows">${row("Space", esc(a.space_name))}${row("Room", esc(a.room))}${row("Also in", esc(a.also_in.slice(0, 8).join(", ")) + (a.also_in.length > 8 ? ` and ${a.also_in.length - 8} more` : ""))}${row("Size", dims(a.size_m))}${row("File", `${kb(a.bytes)} · ${tri(a.triangles)}`)}${row("Source", esc(a.source))}${row("License", esc(short(a.license)))}${row("Author", esc(a.author))}${row("Original", a.page ? `<a href="${esc(a.page)}" target="_blank" rel="noopener">${esc(a.page.replace(/^https?:\/\//, "").slice(0, 60))}</a>` : "")}${row("Download", `<a href="${esc(a.file)}" download>${esc(a.id)}.glb</a>`)}</div>
+      ${a.credit ? `<p class="cr">${esc(a.credit)}</p>` : ""}
+      <p class="hint">${bigI + 1} / ${visible.length} · drag to turn · scroll or pinch to zoom · ← → next · Esc closes</p>`;
+    if (!dlg.open) dlg.showModal();
+  }
+  const closeBig = () => { dlg.close(); };
+  dlg.addEventListener("close", () => { $("#big-view").innerHTML = ""; bigI = -1; });
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) closeBig(); });
+  $("#big-close").addEventListener("click", closeBig);
+  $("#big-prev").addEventListener("click", () => openBig(bigI - 1));
+  $("#big-next").addEventListener("click", () => openBig(bigI + 1));
+
+  document.addEventListener("keydown", (e) => {
+    if (e.target.closest && e.target.closest("input")) return;
+    if (dlg.open && e.key === "ArrowLeft") openBig(bigI - 1);
+    else if (dlg.open && e.key === "ArrowRight") openBig(bigI + 1);
+    else if (!dlg.open && (e.key === "t" || e.key === "T") && !e.metaKey && !e.ctrlKey) flip();
+    else if (!dlg.open && e.key === "/") { e.preventDefault(); $("#q").focus(); }
+  });
+  $("#grid").addEventListener("click", (e) => {
+    const c = e.target.closest(".card");
+    if (c && (e.target.closest(".open") || e.target.closest(".info"))) openBig(+c.dataset.i);
+  });
+  $("#grid").addEventListener("keydown", (e) => {
+    if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("info")) { e.preventDefault(); openBig(+e.target.closest(".card").dataset.i); }
+  });
+  $("#tabs").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b && !b.disabled) { query = ""; $("#q").value = ""; location.hash = b.dataset.id; if (location.hash.slice(1) === b.dataset.id) route(); } });
+  $("#room-chips").addEventListener("click", (e) => { const a = e.target.closest("a"); if (!a) return; e.preventDefault(); const s = document.getElementById("r-" + a.dataset.to); if (s) s.scrollIntoView({ behavior: "smooth", block: "start" }); });
+  let qt = 0;
+  $("#q").addEventListener("input", (e) => { clearTimeout(qt); qt = setTimeout(() => { query = e.target.value; render(); }, 160); });
+
+  function route() {
+    const h = decodeURIComponent(location.hash.slice(1));
+    current = h && (h === "all" || DATA.meta.spaces.some((s) => s.id === h)) ? h : "all";
+    render();
+  }
+  window.addEventListener("hashchange", route);
+
+  /* a hook for checks: load every model once, one at a time, in a hidden viewer */
+  window.__assets = {
+    data: () => DATA,
+    loadAll: async (onEach) => {
+      const box = document.createElement("div");
+      box.style.cssText = "position:fixed;left:0;top:0;width:256px;height:256px;opacity:0.01;pointer-events:none;z-index:-1";
+      document.body.appendChild(box);
+      const out = [];
+      for (const a of DATA.assets) {
+        box.innerHTML = viewerHTML(a, false);
+        const el = box.firstElementChild;
+        const t0 = performance.now();
+        const r = await new Promise((res) => {
+          const to = setTimeout(() => res("timeout"), 60000);
+          el.addEventListener("load", () => { clearTimeout(to); res("ok"); }, { once: true });
+          el.addEventListener("error", (ev) => { clearTimeout(to); res("error: " + (ev.detail && ev.detail.sourceError ? ev.detail.sourceError.message : ev.detail && ev.detail.type)); }, { once: true });
+        });
+        out.push({ id: a.id, file: a.file, result: r, ms: Math.round(performance.now() - t0) });
+        if (onEach) onEach(out[out.length - 1]);
+      }
+      box.remove();
+      return out;
+    },
+  };
+
+  fetch("assets.json").then((r) => r.json()).then((d) => {
+    DATA = d;
+    DATA.byId = Object.fromEntries(d.assets.map((a) => [a.id, a]));
+    DATA.spaceName = Object.fromEntries(d.meta.spaces.map((s) => [s.id, s.name]));
+    $("#lede").textContent = `All ${d.assets.length} 3D models of the asset pack that the Sensing World uses (${kb(d.meta.bytes)}), sorted into the World's spaces and rooms. Drag a model to turn it, scroll or pinch to zoom, click a card to open it large.`;
+    renderTabs();
+    route();
+  }).catch((e) => { $("#grid").innerHTML = `<p class="empty">Could not load assets.json (${esc(e.message)}).</p>`; });
+})();

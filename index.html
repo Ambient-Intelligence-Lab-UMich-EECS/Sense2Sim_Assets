@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sense2Sim · 3D Assets</title>
+<meta name="description" content="Every 3D model of the Sense2Sim asset pack, sorted by the rooms of the Sensing World. Drag to turn, scroll or pinch to zoom.">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPCEtLSBTZW5zZTJTaW06IHRoZSBuYW1lJ3MgZmlyc3QgbGV0dGVyIGluIHRoZSBuYW1lJ3Mgb3duIGNvbG91cnMgKHRoZSB3YXlzIG9mIHNlbnNpbmcpLCBvbiB0aGUgbmlnaHQgc2t5IC0tPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjE0IiB5MT0iMTAiIHgyPSI1MCIgeTI9IjU0Ij4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZDlmMjcyIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC4zOCIgc3RvcC1jb2xvcj0iIzZiOThmZiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjAuNjgiIHN0b3AtY29sb3I9IiNjN2EyZmYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmY4YTViIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzAwMCIvPgogIDxwYXRoIGQ9Ik00NCAyMUM0NCA5LjUgMjAgOS41IDIwIDIyQzIwIDM0IDQ0IDMwIDQ0IDQyQzQ0IDU0LjUgMjAgNTQuNSAyMCA0MyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2cpIiBzdHJva2Utd2lkdGg9IjguNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=" type="image/svg+xml">
+<script>
+// day or night before the first paint, as the Sensing World: ?theme=light|dark, else the one last picked, else the night
+try { const t = new URLSearchParams(location.search).get("theme") || localStorage.getItem("senseweaver-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+// model-viewer decodes the pack's compressed meshes (EXT_meshopt_compression) with this decoder
+self.ModelViewerElement = self.ModelViewerElement || {};
+self.ModelViewerElement.meshoptDecoderLocation = "https://cdn.jsdelivr.net/npm/meshoptimizer@0.22.0/meshopt_decoder.js";
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <div class="brand-row">
+        <h1>Sense2Sim · 3D Assets</h1>
+        <div class="brand-tools">
+          <nav class="sites" aria-label="Sense2Sim sites">
+            <a href="https://ambient-intelligence-lab-umich-eecs.github.io/Sense2Sim_Universe/pages/universe/index.html">Universe</a>
+            <a href="https://ambient-intelligence-lab-umich-eecs.github.io/Sense2Sim_Universe/pages/world/index.html#home">World</a>
+            <a href="#all" aria-current="page">3D Assets</a>
+          </nav>
+          <button type="button" id="theme" aria-label="Day or night" title="Day or night (T)" data-now="dark"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
+        </div>
+      </div>
+      <p id="lede">Every 3D model of the asset pack that the Sensing World uses, sorted into the World's spaces and rooms. Drag a model to turn it, scroll or pinch to zoom, click a card to open it large.</p>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="Spaces"></nav>
+  </header>
+  <section class="space-head" id="space-head">
+    <div class="row">
+      <h2 id="space-title">All spaces</h2>
+      <span class="stat" id="space-stat"></span>
+    </div>
+    <div class="find">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <input type="search" id="q" placeholder="Search all models: name, room, source, author" aria-label="Search all models" autocomplete="off" spellcheck="false">
+    </div>
+    <div class="rooms" id="room-chips" aria-label="Rooms"></div>
+  </section>
+  <main id="grid" class="sections" aria-live="polite"></main>
+  <footer class="foot" id="foot">
+    <p>Models: the SenseWeaver asset pack, version 2026-11-12, by the Ambient Intelligence Lab, University of Michigan. Each model is a modified copy (real size in metres, recentred, compressed). CC BY 4.0 models show their credit on their card; the full list is in <a href="CREDITS.md">CREDITS.md</a> and <a href="assets.json">assets.json</a>.</p>
+    <p>Viewer: <a href="https://modelviewer.dev/">&lt;model-viewer&gt;</a> 3.5.0 (Apache-2.0); mesh decoder: meshoptimizer 0.22 (MIT).</p>
+  </footer>
+</div>
+
+<dialog id="big" aria-label="Model">
+  <div class="big-in">
+    <div class="big-view" id="big-view"></div>
+    <aside class="big-side" id="big-side"></aside>
+    <button type="button" class="big-close" id="big-close" aria-label="Close">✕</button>
+    <button type="button" class="step-btn prev" id="big-prev" aria-label="Previous model"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="step-btn next" id="big-next" aria-label="Next model"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>

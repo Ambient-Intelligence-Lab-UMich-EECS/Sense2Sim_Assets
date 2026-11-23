@@ -28,23 +28,49 @@
 
   /* the viewers: made near the screen, removed far from it */
   const LIVE = new Set();
-  const viewerHTML = (a, big) => `<model-viewer src="${esc(a.file)}" alt="${esc(a.name)}, 3D model" camera-controls auto-rotate auto-rotate-delay="${big ? 1500 : 0}" rotation-per-second="${big ? "18deg" : "24deg"}" interaction-prompt="none" touch-action="pan-y" shadow-intensity="${big ? 0.8 : 0.5}" exposure="1" environment-image="neutral" camera-orbit="35deg 72deg auto" ${big ? 'min-camera-orbit="auto auto 1%"' : ""} interpolation-decay="120"></model-viewer>`;
+  const viewerHTML = (a, big) => `<model-viewer src="${esc(a.file)}" alt="${esc(a.name)}, 3D model" camera-controls auto-rotate auto-rotate-delay="${big ? 1500 : 0}" rotation-per-second="${big ? "18deg" : "24deg"}" interaction-prompt="none" touch-action="pan-y" loading="eager" ${big ? "" : "disable-zoom"} shadow-intensity="${big ? 0.8 : 0.5}" exposure="1" environment-image="neutral" camera-orbit="35deg 72deg auto" ${big ? 'min-camera-orbit="auto auto 1%"' : ""} interpolation-decay="120"></model-viewer>`;
+  // Mounting a viewer parses its model and uploads it to the GPU on the page's thread, so viewers are made from a
+  // queue: nearest the screen first, a few at a time, and none while the page is being scrolled (Brian, 2026-11-23:
+  // scrolling stuttered). Thumbnails don't zoom with the wheel (it scrolls the page); the large viewer does.
+  const QUEUE = new Set();
+  let busy = 0, scrolling = false, scrollT = 0;
+  const maxBusy = () => (window.S2S_ENTRANCE && window.S2S_ENTRANCE.open ? 4 : 2);
   function mount(mv) {
+    QUEUE.delete(mv);
     if (mv.querySelector("model-viewer")) return;
     const a = DATA.byId[mv.dataset.id];
     mv.insertAdjacentHTML("beforeend", viewerHTML(a, false));
     const el = mv.querySelector("model-viewer");
-    el.addEventListener("load", () => { mv.classList.add("ready"); mv.classList.remove("failed"); }, { once: true });
-    el.addEventListener("error", () => { mv.classList.add("failed"); mv.querySelector(".ph span").textContent = "Could not load"; }, { once: true });
+    busy += 1;
+    let done = false;
+    const finish = () => { if (done) return; done = true; busy -= 1; setTimeout(pump, 30); };
+    el.addEventListener("load", () => { mv.classList.add("ready"); mv.classList.remove("failed"); finish(); }, { once: true });
+    el.addEventListener("error", () => { mv.classList.add("failed"); mv.querySelector(".ph span").textContent = "Could not load"; finish(); }, { once: true });
+    el._finish = finish;
+    setTimeout(finish, 12000); // a slow model never holds the queue
     LIVE.add(mv);
   }
   function unmount(mv) {
+    QUEUE.delete(mv);
     const el = mv.querySelector("model-viewer");
-    if (el) el.remove();
+    if (el) { if (el._finish) el._finish(); el.remove(); }
     mv.classList.remove("ready");
     LIVE.delete(mv);
   }
-  const near = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) mount(e.target); }, { rootMargin: "350px 0px" });
+  function pump() {
+    if (scrolling) return;
+    while (busy < maxBusy() && QUEUE.size) {
+      const mid = innerHeight / 2;
+      let best = null, bd = Infinity;
+      for (const mv of QUEUE) { const r = mv.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - mid); if (d < bd) { bd = d; best = mv; } }
+      mount(best);
+    }
+  }
+  // while the page scrolls, the thumbnails stop turning (each turning one is drawn again at every frame) and no
+  // new viewer is made; both come back 140 ms after the scrolling stops
+  const spin = (on) => { for (const mv of LIVE) { const el = mv.querySelector("model-viewer"); if (el) el.autoRotate = on; } };
+  addEventListener("scroll", () => { if (!scrolling) spin(false); scrolling = true; clearTimeout(scrollT); scrollT = setTimeout(() => { scrolling = false; spin(true); pump(); }, 140); }, { passive: true });
+  const near = new IntersectionObserver((es) => { for (const e of es) { if (e.isIntersecting) { if (!e.target.querySelector("model-viewer")) QUEUE.add(e.target); } else QUEUE.delete(e.target); } pump(); }, { rootMargin: "500px 0px" });
   const far = new IntersectionObserver((es) => { for (const e of es) if (!e.isIntersecting) unmount(e.target); }, { rootMargin: "1800px 0px" });
 
   function card(a, i) {
@@ -69,6 +95,7 @@
 
   function render() {
     for (const mv of [...LIVE]) unmount(mv);
+    QUEUE.clear();
     near.disconnect(); far.disconnect();
     const q = query.trim().toLowerCase();
     const terms = q.split(/\s+/).filter(Boolean);
@@ -161,17 +188,21 @@
 
   // the entrance (entrance.js): how far the page is, and ready once the first models on the screen have loaded
   const ENT = window.S2S_ENTRANCE || { progress() {}, ready() {} };
+  // ready once every model of the first screen and the next one (all queued near the screen) has loaded
   function enterWhenShown() {
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     window.scrollTo(0, 0); // the page always opens at its top
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      const vh = innerHeight, els = [...document.querySelectorAll("#grid model-viewer")].filter((m) => { const r = m.getBoundingClientRect(); return r.top < vh && r.bottom > 0; });
-      if (!els.length) { ENT.ready(); return; }
-      let n = 0;
-      const one = () => { n += 1; ENT.progress(0.5 + 0.45 * (n / els.length), `Loading the models · ${n} of ${els.length}`); if (n === els.length) ENT.ready(); };
-      for (const m of els) { if (m.loaded) one(); else { m.addEventListener("load", one, { once: true }); m.addEventListener("error", one, { once: true }); } }
-      setTimeout(() => ENT.ready(), 8000); // a slow model never keeps the page shut
-    }));
+    const t0 = performance.now();
+    let total = 0;
+    const check = () => {
+      const mounted = [...LIVE].map((mv) => mv.querySelector("model-viewer")).filter(Boolean);
+      total = Math.max(total, mounted.length + QUEUE.size);
+      const done = mounted.filter((m) => m.loaded || m.closest(".failed")).length;
+      if (total) ENT.progress(0.45 + 0.5 * (done / total), `Loading the models · ${done} of ${total}`);
+      if ((performance.now() - t0 > 300 && !QUEUE.size && busy === 0) || performance.now() - t0 > 25000) { ENT.ready(); return; }
+      setTimeout(check, 120);
+    };
+    requestAnimationFrame(() => requestAnimationFrame(check));
   }
   ENT.progress(0.1, "Loading the list of models");
   fetch("assets.json").then((r) => r.json()).then((d) => {
@@ -179,7 +210,7 @@
     DATA = d;
     DATA.byId = Object.fromEntries(d.assets.map((a) => [a.id, a]));
     DATA.spaceName = Object.fromEntries(d.meta.spaces.map((s) => [s.id, s.name]));
-    $("#lede").textContent = `All ${d.assets.length} 3D models of the asset pack that the Sensing World uses (${kb(d.meta.bytes)}), sorted into the World's spaces and rooms. Drag a model to turn it, scroll or pinch to zoom, click a card to open it large.`;
+    $("#lede").textContent = `All ${d.assets.length} 3D models of the asset pack that the Sensing World uses (${kb(d.meta.bytes)}), sorted into the World's spaces and rooms. Drag a model to turn it; click a card to open it large, where scroll or pinch zooms.`;
     renderTabs();
     route();
     if (customElements.get("model-viewer")) enterWhenShown(); else customElements.whenDefined("model-viewer").then(enterWhenShown);

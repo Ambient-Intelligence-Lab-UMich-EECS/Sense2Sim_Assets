@@ -82,7 +82,6 @@
     const sec = new Map();
     visible.forEach((a, i) => { const k = `${a.space}|${a.room}`; if (!sec.has(k)) sec.set(k, []); sec.get(k).push([a, i]); });
     const many = current === "all" || terms.length;
-    $("#room-chips").innerHTML = [...sec.entries()].map(([k, l]) => { const [s, r] = k.split("|"); const nm = many ? `${DATA.spaceName[s]} › ${r}` : r; return `<a href="#${esc(current)}" data-to="${esc(slug(k))}">${esc(nm)} <small>${l.length}</small></a>`; }).join("");
     $("#grid").innerHTML = visible.length ? [...sec.entries()].map(([k, l]) => { const [s, r] = k.split("|"); return `<section class="room" id="r-${esc(slug(k))}"><div class="room-h">${many ? `<span class="sp">${esc(DATA.spaceName[s])}</span>` : ""}<h3>${esc(r)}</h3><span class="stat"><b>${l.length}</b> ${l.length === 1 ? "model" : "models"}</span></div><div class="cards">${l.map(([a, i]) => card(a, i)).join("")}</div></section>`; }).join("") : `<p class="empty">No model matches. Try another word.</p>`;
     for (const mv of document.querySelectorAll("#grid .mv")) { near.observe(mv); far.observe(mv); }
     for (const b of document.querySelectorAll("#tabs button")) b.setAttribute("aria-selected", String(!terms.length && b.dataset.id === current));
@@ -125,7 +124,6 @@
     if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("info")) { e.preventDefault(); openBig(+e.target.closest(".card").dataset.i); }
   });
   $("#tabs").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b && !b.disabled) { query = ""; $("#q").value = ""; location.hash = b.dataset.id; if (location.hash.slice(1) === b.dataset.id) route(); } });
-  $("#room-chips").addEventListener("click", (e) => { const a = e.target.closest("a"); if (!a) return; e.preventDefault(); const s = document.getElementById("r-" + a.dataset.to); if (s) s.scrollIntoView({ behavior: "smooth", block: "start" }); });
   let qt = 0;
   $("#q").addEventListener("input", (e) => { clearTimeout(qt); qt = setTimeout(() => { query = e.target.value; render(); }, 160); });
 

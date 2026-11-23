@@ -159,12 +159,29 @@
     },
   };
 
+  // the entrance (entrance.js): how far the page is, and ready once the first models on the screen have loaded
+  const ENT = window.S2S_ENTRANCE || { progress() {}, ready() {} };
+  function enterWhenShown() {
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    window.scrollTo(0, 0); // the page always opens at its top
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      const vh = innerHeight, els = [...document.querySelectorAll("#grid model-viewer")].filter((m) => { const r = m.getBoundingClientRect(); return r.top < vh && r.bottom > 0; });
+      if (!els.length) { ENT.ready(); return; }
+      let n = 0;
+      const one = () => { n += 1; ENT.progress(0.5 + 0.45 * (n / els.length), `Loading the models · ${n} of ${els.length}`); if (n === els.length) ENT.ready(); };
+      for (const m of els) { if (m.loaded) one(); else { m.addEventListener("load", one, { once: true }); m.addEventListener("error", one, { once: true }); } }
+      setTimeout(() => ENT.ready(), 8000); // a slow model never keeps the page shut
+    }));
+  }
+  ENT.progress(0.1, "Loading the list of models");
   fetch("assets.json").then((r) => r.json()).then((d) => {
+    ENT.progress(0.4, `${d.assets.length} models · placing them in their rooms`);
     DATA = d;
     DATA.byId = Object.fromEntries(d.assets.map((a) => [a.id, a]));
     DATA.spaceName = Object.fromEntries(d.meta.spaces.map((s) => [s.id, s.name]));
     $("#lede").textContent = `All ${d.assets.length} 3D models of the asset pack that the Sensing World uses (${kb(d.meta.bytes)}), sorted into the World's spaces and rooms. Drag a model to turn it, scroll or pinch to zoom, click a card to open it large.`;
     renderTabs();
     route();
-  }).catch((e) => { $("#grid").innerHTML = `<p class="empty">Could not load assets.json (${esc(e.message)}).</p>`; });
+    if (customElements.get("model-viewer")) enterWhenShown(); else customElements.whenDefined("model-viewer").then(enterWhenShown);
+  }).catch((e) => { ENT.ready(); $("#grid").innerHTML = `<p class="empty">Could not load assets.json (${esc(e.message)}).</p>`; });
 })();

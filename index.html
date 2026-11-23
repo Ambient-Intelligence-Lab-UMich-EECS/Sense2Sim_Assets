@@ -13,6 +13,8 @@ try { const t = new URLSearchParams(location.search).get("theme") || localStorag
 self.ModelViewerElement = self.ModelViewerElement || {};
 self.ModelViewerElement.meshoptDecoderLocation = "https://cdn.jsdelivr.net/npm/meshoptimizer@0.22.0/meshopt_decoder.js";
 </script>
+<!-- the page's entrance: a gallery of objects that gathers as the models load (entrance.js, the World's and the Universe's entrance with an "assets" shape); before the styles and the fonts, so it is there at once -->
+<script src="entrance.js" data-title="3D Assets" data-shape="assets" data-hold data-line="Loading the models" data-night="#04070d" data-day="#f4f6fa"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">

@@ -76,7 +76,7 @@
   function card(a, i) {
     const where = current === "all" || query ? `${a.space_name} › ${a.room}` : a.room;
     return `<article class="card" data-i="${i}">
-      <div class="mv" data-id="${esc(a.id)}"><div class="ph">${CUBE}<span>3D · ${kb(a.bytes)}</span></div>
+      <div class="mv" data-id="${esc(a.id)}"><img class="pv" src="previews/${encodeURIComponent(a.id)}.webp" alt="" loading="lazy" decoding="async" onload="this.parentNode.classList.add('has-pv')" onerror="this.remove()"><div class="ph">${CUBE}<span>3D · ${kb(a.bytes)}</span></div>
         <button type="button" class="open" aria-label="Open ${esc(a.name)} large" title="Open large"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button></div>
       <div class="info" role="button" tabindex="0" aria-label="Open ${esc(a.name)} large">
         <b>${esc(a.name)}</b>

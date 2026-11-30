@@ -7,7 +7,8 @@ This static site shows every 3D model of the SenseWeaver asset pack, version 202
 
 ## How to use the page
 
-- Click a space tile (Home, Office, Car, and so on) to see its models, sorted by room. The tiles, spaces and rooms have the same names as in the Sensing World. "All" shows all models.
+- "Sort by" selects one of two views. **Type** (the default) puts each model in one of five types: Sensors, Devices, Subjects, Objects and Environment, with groups in each type. **Scene** puts the models in the spaces and rooms of the Sensing World. The address keeps the view: `#type/<type>` or `#scene/<space>`. An old link such as `#home` opens the Scene view.
+- In the Scene view, click a space tile (Home, Office, Car, and so on) to see its models, sorted by room. The tiles, spaces and rooms have the same names as in the Sensing World. "All" shows all models.
 - Type in the search box to find a model by name, room, source, license or author. The search looks in all spaces.
 - Drag a model to turn it. Scroll or pinch to zoom. The models turn slowly by themselves.
 - Click the name of a model, or the corner button, to open a large viewer. Use the arrow keys to go to the next or previous model. Push Esc to close it.
@@ -18,9 +19,13 @@ This static site shows every 3D model of the SenseWeaver asset pack, version 202
 | Path | Contents |
 | --- | --- |
 | `index.html`, `app.js`, `style.css` | The page. No build step is necessary. |
-| `assets.json` | One record for each model: `id`, `name`, `space`, `room`, `also_in`, `file`, `bytes`, `sha256`, `triangles`, `size_m` (x, y up, z), `source`, `license`, `author`, `credit`, `page`. `meta` gives the spaces, the rooms and the counts. |
+| `assets.json` | One record for each model: `id`, `name`, `space`, `room`, `also_in`, `file`, `bytes`, `sha256`, `triangles`, `size_m` (x, y up, z), `source`, `license`, `author`, `credit`, `page`, `kind` (the type), `group` (the group in the type). `meta` gives the spaces, the rooms, the types (`kinds`), their groups and the counts. |
 | `models/<space>/<room>/<id>.glb` | Copies of the pack's `model.glb` files. They use EXT_meshopt_compression and KHR_mesh_quantization. Sizes are in metres. |
 | `CREDITS.md` | The source, the license and the credit line of each model. |
+
+## How the types are set
+
+The type comes from the pack's `slot` for the model (for example, `imu` and `ultrasound` go to Sensors, `radar` and `phone` go to Devices, `body` and `animal` go to Subjects). Thirteen models are set one by one, because their slot puts them in the wrong type: for example, the car seats and the steering wheel go to Environment, and the horseshoe magnet and the hard disks go to Objects.
 
 ## How the rooms are set
 

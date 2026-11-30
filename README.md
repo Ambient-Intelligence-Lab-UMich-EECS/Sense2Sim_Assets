@@ -1,6 +1,6 @@
 # Sense2Sim · 3D Assets
 
-This static site shows every 3D model of the SenseWeaver asset pack, version 2026-11-12. The Sensing World uses this pack. Each model has its own interactive 3D viewer.
+This static site shows every 3D model of the SenseWeaver asset pack, version 2026-11-30. The Sensing World uses this pack. Each model has its own interactive 3D viewer.
 
 - Sensing Universe: https://ambient-intelligence-lab-umich-eecs.github.io/Sense2Sim_Universe/pages/universe/index.html
 - Sensing World: https://ambient-intelligence-lab-umich-eecs.github.io/Sense2Sim_Universe/pages/world/index.html#home

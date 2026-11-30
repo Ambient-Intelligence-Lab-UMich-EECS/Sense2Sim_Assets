@@ -1,10 +1,10 @@
 {
  "meta": {
   "title": "Sense2Sim · 3D Assets",
-  "pack": "SenseWeaver asset pack 2026-11-12",
+  "pack": "SenseWeaver asset pack 2026-11-30",
   "built": "2026-11-23",
   "count": 230,
-  "bytes": 96833300,
+  "bytes": 96833336,
   "groups": [
    [
     "Living",
@@ -3002,13 +3002,13 @@
     "Train station › Station concourse"
    ],
    "file": "models/body/body/W01.glb",
-   "bytes": 313288,
-   "sha256": "8e9b2cfc656dce2e04c3b3da63bf0c572faeb223ecc3f3c49c2e8c7a52f0c5ad",
+   "bytes": 313324,
+   "sha256": "ba6d3a76eb2aad293831cb3165b30c1fbc4a41458babcb7c648d62b3b3441559",
    "triangles": 19233,
    "size_m": [
-    0.1065,
-    0.1489,
-    0.1475
+    0.046,
+    0.0643,
+    0.0637
    ],
    "source": "Sketchfab",
    "license": "CC-BY-4.0",

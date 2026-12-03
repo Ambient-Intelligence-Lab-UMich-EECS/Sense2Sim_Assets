@@ -102,6 +102,7 @@
       ? [all, ["By type", DATA.meta.kinds.map((k) => [k.id, k.name, k.count, k.about])]]
       : [all, ...DATA.meta.groups.map(([g, ids]) => [g, ids.filter((id) => sp[id]).map((id) => [id, sp[id].name, sp[id].count])])];
     for (const b of document.querySelectorAll("#view button")) b.setAttribute("aria-pressed", String(b.dataset.view === view));
+    $("#tabs").dataset.view = view; // the type view's six tiles are larger (style.css)
     $("#tabs").innerHTML = groups.map(([g, ts]) => `<div class="tab-group" role="presentation"><span class="tg-label">${esc(g)}</span><div class="tg-row" role="tablist">${ts.map((t) => tile(...t)).join("")}</div></div>`).join("");
   }
 

@@ -1,6 +1,6 @@
 # Credits and licenses
 
-Every 3D model on this site comes from the SenseWeaver asset pack, version 2026-11-12 (Ambient Intelligence Lab, University of Michigan).
+Every 3D model on this site comes from the SenseWeaver asset pack, version 2026-11-30 (Ambient Intelligence Lab, University of Michigan).
 Each model is a modified copy: it was scaled to real size in metres, recentred, compressed (EXT_meshopt_compression), and its textures were resized. Some models also have merged or simplified meshes and changed colours. The credit line of each model tells the changes.
 
 Licenses:

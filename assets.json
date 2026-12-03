@@ -2,7 +2,7 @@
  "meta": {
   "title": "Sense2Sim · 3D Assets",
   "pack": "SenseWeaver asset pack 2026-11-30",
-  "built": "2026-11-23",
+  "built": "2026-12-03",
   "count": 230,
   "bytes": 96833336,
   "groups": [
@@ -349,84 +349,80 @@
    {
     "id": "sensor",
     "name": "Sensors",
-    "about": "Parts that sense: transducers, chips and antennas",
-    "count": 26,
+    "about": "Hardware made to sense or measure: it sends or receives the sensing signal, whether a bare part, a board or a whole unit",
+    "count": 58,
     "groups": [
      {
-      "label": "Vibration and contact",
+      "label": "Radar and radio",
+      "count": 8
+     },
+     {
+      "label": "RFID readers, antennas and tags",
+      "count": 6
+     },
+     {
+      "label": "Cameras, LiDAR and light",
+      "count": 13
+     },
+     {
+      "label": "Thermal and presence",
       "count": 4
      },
      {
-      "label": "Motion (IMU)",
-      "count": 2
+      "label": "Acoustic and ultrasound",
+      "count": 8
      },
      {
-      "label": "Ultrasound",
-      "count": 3
-     },
-     {
-      "label": "Microphones",
-      "count": 2
-     },
-     {
-      "label": "Light, heat and presence",
-      "count": 7
+      "label": "Vibration and motion",
+      "count": 6
      },
      {
       "label": "Magnetic",
-      "count": 2
+      "count": 4
      },
      {
-      "label": "Radio parts",
-      "count": 6
+      "label": "Medical measurement",
+      "count": 5
+     },
+     {
+      "label": "Lab instruments",
+      "count": 4
      }
     ]
    },
    {
     "id": "device",
     "name": "Devices",
-    "about": "Things that carry the sensors: radios, phones, wearables, instruments",
-    "count": 54,
+    "about": "Products and platforms whose main job is not sensing but which carry the sensors or radios a paper uses",
+    "count": 34,
     "groups": [
      {
-      "label": "Radio devices",
+      "label": "Phones and computers",
+      "count": 3
+     },
+     {
+      "label": "Wearables",
+      "count": 16
+     },
+     {
+      "label": "Speakers and routers",
       "count": 6
      },
      {
-      "label": "Cameras and LiDAR",
-      "count": 6
-     },
-     {
-      "label": "Phones and wearables",
-      "count": 15
-     },
-     {
-      "label": "Speakers",
+      "label": "Boards and parts",
       "count": 4
      },
      {
-      "label": "Boards and modules",
-      "count": 4
-     },
-     {
-      "label": "Health devices",
-      "count": 6
-     },
-     {
-      "label": "Underwater",
-      "count": 2
-     },
-     {
-      "label": "Lab and handheld tools",
-      "count": 11
+      "label": "Vehicles and robots",
+      "count": 5
      }
     ]
    },
    {
     "id": "subject",
     "name": "Subjects",
-    "about": "Who or what moves and is sensed: people, body parts, animals, vehicles",
-    "count": 17,
+    "about": "Living beings that are sensed: people, body parts, organs and animals",
+    "count": 13,
     "groups": [
      {
       "label": "Human body",
@@ -435,58 +431,54 @@
      {
       "label": "Animals",
       "count": 1
-     },
-     {
-      "label": "Vehicles and robots",
-      "count": 4
      }
     ]
    },
    {
     "id": "object",
     "name": "Objects",
-    "about": "Things that are sensed or touched: clothes, tags, liquids, appliances",
-    "count": 63,
+    "about": "Non-living things that are sensed, held or touched",
+    "count": 62,
     "groups": [
      {
-      "label": "Clothing and worn items",
-      "count": 13
+      "label": "Clothing and textiles",
+      "count": 12
      },
      {
-      "label": "Food and plants",
-      "count": 5
+      "label": "Food",
+      "count": 4
      },
      {
-      "label": "Tags and cards",
-      "count": 6
-     },
-     {
-      "label": "Liquids and containers",
-      "count": 14
-     },
-     {
-      "label": "Appliances and electronics",
+      "label": "Containers and liquids",
       "count": 19
      },
      {
+      "label": "Appliances and electronics",
+      "count": 17
+     },
+     {
+      "label": "Machines",
+      "count": 3
+     },
+     {
       "label": "Lights",
-      "count": 6
+      "count": 7
      }
     ]
    },
    {
     "id": "environment",
     "name": "Environment",
-    "about": "Furniture, rooms and places that make the setting",
-    "count": 70,
+    "about": "The fixed parts that make the setting, where signals travel and reflect",
+    "count": 63,
     "groups": [
      {
       "label": "Rooms and furniture",
-      "count": 25
+      "count": 27
      },
      {
       "label": "Streets and outdoors",
-      "count": 16
+      "count": 15
      },
      {
       "label": "Farm",
@@ -501,8 +493,8 @@
       "count": 6
      },
      {
-      "label": "Industry",
-      "count": 12
+      "label": "Factory fixtures",
+      "count": 4
      },
      {
       "label": "Vehicle interiors",
@@ -538,8 +530,8 @@
    "author": "NVIDIA",
    "credit": "\"chair_office_fabric_manager_a01\" by NVIDIA (NVIDIA SimReady), https://huggingface.co/datasets/nvidia/simready-assets/tree/main/chair_office_fabric_manager_a01, CC BY 4.0. Changes: converted from OpenUSD to GLB with Blender 4.0.2 (UsdPreviewSurface materials; MDL shaders not carried over). Modified for the SenseWeaver library: scaled to real size, recentred, compressed, textures resized.",
    "page": "https://huggingface.co/datasets/nvidia/simready-assets/tree/main/chair_office_fabric_manager_a01",
-   "kind": "object",
-   "group": "Appliances and electronics"
+   "kind": "environment",
+   "group": "Rooms and furniture"
   },
   {
    "id": "SR-dishware_cup_tea_a01",
@@ -566,7 +558,7 @@
    "credit": "\"dishware_cup_tea_a01\" by NVIDIA (NVIDIA SimReady), https://huggingface.co/datasets/nvidia/simready-assets/tree/main/dishware_cup_tea_a01, CC BY 4.0. Changes: converted from OpenUSD to GLB with Blender 4.0.2 (UsdPreviewSurface materials; MDL shaders not carried over); 3 textures downscaled to at most 2048 px. Modified for the SenseWeaver library: scaled to real size, recentred, compressed, textures resized.",
    "page": "https://huggingface.co/datasets/nvidia/simready-assets/tree/main/dishware_cup_tea_a01",
    "kind": "object",
-   "group": "Liquids and containers"
+   "group": "Containers and liquids"
   },
   {
    "id": "PH-desk_lamp_arm_01",
@@ -630,8 +622,8 @@
    "author": "vfrckkkf",
    "credit": "\"Digital storage oscilloscope Akip 4125/1\" by vfrckkkf (Sketchfab), https://sketchfab.com/3d-models/digital-storage-oscilloscope-akip-41251-46f8af436d894a44bc9617c663666bed, CC BY 4.0. Modified for the SenseWeaver library: scaled to real size, recentred, compressed, textures resized.",
    "page": "https://sketchfab.com/3d-models/digital-storage-oscilloscope-akip-41251-46f8af436d894a44bc9617c663666bed",
-   "kind": "device",
-   "group": "Lab and handheld tools"
+   "kind": "sensor",
+   "group": "Lab instruments"
   },
   {
    "id": "OBJ-laser_module_board",
@@ -657,8 +649,8 @@
    "author": "Cris Charmort",
    "credit": "\"Puntero Laser / Laser Pointer\" by charmortytcntc (Sketchfab), https://sketchfab.com/3d-models/9c348b6878184427a267d5c7776edbcf, CC BY 4.0, obtained from Objaverse (allenai/objaverse). Changes: scaled to a typical real size (0.12 m largest side), recentred, compressed, textures resized. Changes 2026-11-12: meshes merged by material (the same triangles).",
    "page": "https://sketchfab.com/3d-models/9c348b6878184427a267d5c7776edbcf",
-   "kind": "device",
-   "group": "Lab and handheld tools"
+   "kind": "sensor",
+   "group": "Cameras, LiDAR and light"
   },
   {
    "id": "V27",
@@ -689,7 +681,7 @@
    "author": "darkfrei",
    "credit": "\"Robot vacuum Cleaner Rob-vac\" by darkfrei (Sketchfab), https://sketchfab.com/3d-models/robot-vacuum-cleaner-rob-vac-7d904c05d4204d19a2940d9d6f21ef8d, CC BY 4.0. Modified for the SenseWeaver library: scaled to real size, recentred, compressed, textures resized.",
    "page": "https://sketchfab.com/3d-models/robot-vacuum-cleaner-rob-vac-7d904c05d4204d19a2940d9d6f21ef8d",
-   "kind": "subject",
+   "kind": "device",
    "group": "Vehicles and robots"
   },
   {
@@ -722,7 +714,7 @@
    "credit": "\"Smart Speaker\" by Annelida (Sketchfab), https://sketchfab.com/3d-models/smart-speaker-3ac06c2caa7943eaaa4de019b01c09c4, CC BY 4.0. Modified for the SenseWeaver library: scaled to real size, recentred, compressed, textures resized.",
    "page": "https://sketchfab.com/3d-models/smart-speaker-3ac06c2caa7943eaaa4de019b01c09c4",
    "kind": "device",
-   "group": "Speakers"
+   "group": "Speakers and routers"
   },
   {
    "id": "R06",
@@ -751,7 +743,7 @@
    "credit": "\"02 Antena Wifi Router\" by Nimesh.Tharanga (Sketchfab), https://sketchfab.com/3d-models/02-antena-wifi-router-3ea679ca9f6d454b9395863c06f70ee6, CC BY 4.0. Modified for the SenseWeaver library: scaled to real size, recentred, compressed, textures resized.",
    "page": "https://sketchfab.com/3d-models/02-antena-wifi-router-3ea679ca9f6d454b9395863c06f70ee6",
    "kind": "device",
-   "group": "Radio devices"
+   "group": "Speakers and routers"
   },
   {
    "id": "SR-bedding_a01",
@@ -881,7 +873,7 @@
    "credit": "\"DISTANCE SENSOR - dummy\" by YouniqueĪdeaStudio (Sketchfab), https://sketchfab.com/3d-models/distance-sensor-dummy-7f3c064412414b628e216e2d3e9b0922, CC BY 4.0. Modified for the SenseWeaver library: scaled to real size, recentred, compressed, textures resized.",
    "page": "https://sketchfab.com/3d-models/distance-sensor-dummy-7f3c064412414b628e216e2d3e9b0922",
    "kind": "sensor",
-   "group": "Light, heat and presence"
+   "group": "Acoustic and ultrasound"
   },
   {
    "id": "PH-drawer_cabinet",
@@ -944,7 +936,7 @@
    "credit": "\"dishware_glass_8oz_a01\" by NVIDIA (NVIDIA SimReady), https://huggingface.co/datasets/nvidia/simready-assets/tree/main/dishware_glass_8oz_a01, CC BY 4.0. Changes: converted from OpenUSD to GLB with Blender 4.0.2 (UsdPreviewSurface materials; MDL shaders not carried over). Modified for the SenseWeaver library: scaled to real size, recentred, compressed, textures resized.",
    "page": "https://huggingface.co/datasets/nvidia/simready-assets/tree/main/dishware_glass_8oz_a01",
    "kind": "object",
-   "group": "Liquids and containers"
+   "group": "Containers and liquids"
   },
   {
    "id": "OBJ-inhaler",
@@ -968,8 +960,8 @@
    "author": "AnsysLearn",
    "credit": "\"Inhaler\" by AnsysLearn (Sketchfab), https://sketchfab.com/3d-models/ded0355ee0b5448d9bbd3944fdd340ae, CC BY 4.0, obtained from Objaverse (allenai/objaverse). Changes: scaled to a typical real size (0.1 m largest side), recentred, compressed, textures resized.",
    "page": "https://sketchfab.com/3d-models/ded0355ee0b5448d9bbd3944fdd340ae",
-   "kind": "device",
-   "group": "Health devices"
+   "kind": "object",
+   "group": "Appliances and electronics"
   },
   {
    "id": "PH-old_bed_frame",
@@ -1021,8 +1013,8 @@
    "author": "NVIDIA",
    "credit": "\"oximeter_pulse_a01\" by NVIDIA (NVIDIA SimReady), https://huggingface.co/datasets/nvidia/simready-assets/tree/main/oximeter_pulse_a01, CC BY 4.0. Changes: converted from OpenUSD to GLB with Blender 4.0.2 (UsdPreviewSurface materials; MDL shaders not carried over); 12 textures downscaled to at most 2048 px; decimated from 105559 to 79997 triangles with Blender 4.0.2 (collapse, ratio 0.758). Modified for the SenseWeaver library: scaled to real size, recentred, compressed, textures resized.",
    "page": "https://huggingface.co/datasets/nvidia/simready-assets/tree/main/oximeter_pulse_a01",
-   "kind": "device",
-   "group": "Health devices"
+   "kind": "sensor",
+   "group": "Medical measurement"
   },
   {
    "id": "PH-painted_wooden_nightstand",
@@ -1074,7 +1066,7 @@
    "credit": "\"Pillow\" by 3dmish (Sketchfab), https://sketchfab.com/3d-models/28cf19822d954753a9173ebc09f77cf3, CC BY 4.0, obtained from Objaverse (allenai/objaverse). Changes: scaled to its real size (0.66 m largest side), recentred, compressed, textures resized.",
    "page": "https://sketchfab.com/3d-models/28cf19822d954753a9173ebc09f77cf3",
    "kind": "object",
-   "group": "Clothing and worn items"
+   "group": "Clothing and textiles"
   },
   {
    "id": "OBJ-pillow_2",
@@ -1099,7 +1091,7 @@
    "credit": "\"Pillow\" by stefevr (Sketchfab), https://sketchfab.com/3d-models/287c3f62c2b04a3585e2efe26678b8a6, CC BY 4.0, obtained from Objaverse (allenai/objaverse). Changes: scaled to its real size (0.66 m largest side), recentred, compressed, textures resized. Further changes: materials converted from specular-glossiness to metal-roughness.",
    "page": "https://sketchfab.com/3d-models/287c3f62c2b04a3585e2efe26678b8a6",
    "kind": "object",
-   "group": "Clothing and worn items"
+   "group": "Clothing and textiles"
   },
   {
    "id": "OBJ-double_bed",
@@ -1148,8 +1140,8 @@
    "author": "SenseWeaver lab",
    "credit": "SenseWeaver lab, written with sand3d",
    "page": null,
-   "kind": "device",
-   "group": "Cameras and LiDAR"
+   "kind": "sensor",
+   "group": "Cameras, LiDAR and light"
   },
   {
    "id": "PH-bananas",
@@ -1176,7 +1168,7 @@
    "credit": "\"Bananas\" by Alexander Shulha (Poly Haven), https://polyhaven.com/a/bananas, CC0 1.0.",
    "page": "https://polyhaven.com/a/bananas",
    "kind": "object",
-   "group": "Food and plants"
+   "group": "Food"
   },
   {
    "id": "X13",
@@ -1209,7 +1201,7 @@
    "credit": "Circuit Board by Benny Weimer (Poly Haven), CC0 (no credit required). Modified for the SenseWeaver library: scaled to real size, recentred, compressed, textures resized.",
    "page": "https://polyhaven.com/a/circuit_board",
    "kind": "device",
-   "group": "Boards and modules"
+   "group": "Boards and parts"
   },
   {
    "id": "M19",
@@ -1258,8 +1250,8 @@
    "author": "NVIDIA",
    "credit": "\"accessory_eyeglasses_a01\" by NVIDIA (NVIDIA SimReady), https://huggingface.co/datasets/nvidia/simready-assets/tree/main/accessory_eyeglasses_a01, CC BY 4.0. Changes: converted from OpenUSD to GLB with Blender 4.0.2 (UsdPreviewSurface materials; MDL shaders not carried over); 6 textures downscaled to at most 2048 px. Modified for the SenseWeaver library: scaled to real size, recentred, compressed, textures resized.",
    "page": "https://huggingface.co/datasets/nvidia/simready-assets/tree/main/accessory_eyeglasses_a01",
-   "kind": "object",
-   "group": "Clothing and worn items"
+   "kind": "device",
+   "group": "Wearables"
   },
   {
    "id": "PH-food_apple_01",
@@ -1288,7 +1280,7 @@
    "credit": "\"Food Apple 01\" by Oliver Harries (Poly Haven), https://polyhaven.com/a/food_apple_01, CC0 1.0.",
    "page": "https://polyhaven.com/a/food_apple_01",
    "kind": "object",
-   "group": "Food and plants"
+   "group": "Food"
   },
   {
    "id": "SR-misc_glass_vase_a01",
@@ -1316,7 +1308,7 @@
    "credit": "\"misc_glass_vase_a01\" by NVIDIA (NVIDIA SimReady), https://huggingface.co/datasets/nvidia/simready-assets/tree/main/misc_glass_vase_a01, CC BY 4.0. Changes: converted from OpenUSD to GLB with Blender 4.0.2 (UsdPreviewSurface materials; MDL shaders not carried over). Modified for the SenseWeaver library: scaled to real size, recentred, compressed, textures resized.",
    "page": "https://huggingface.co/datasets/nvidia/simready-assets/tree/main/misc_glass_vase_a01",
    "kind": "object",
-   "group": "Liquids and containers"
+   "group": "Containers and liquids"
   },
   {
    "id": "S3D-ir_proximity_module",
@@ -1341,7 +1333,7 @@
    "credit": "SenseWeaver lab, written with sand3d",
    "page": null,
    "kind": "sensor",
-   "group": "Light, heat and presence"
+   "group": "Cameras, LiDAR and light"
   },
   {
    "id": "L09",
@@ -1504,8 +1496,8 @@
    "author": "Blender3D",
    "credit": "\"Simplified RF- Generator\" by Blender3D (Sketchfab), https://sketchfab.com/3d-models/b1712ee844614de6b3d37992dc70a2c0, CC BY 4.0, obtained from Objaverse (allenai/objaverse). Changes: scaled to a typical real size (0.45 m largest side), recentred, compressed, textures resized.",
    "page": "https://sketchfab.com/3d-models/b1712ee844614de6b3d37992dc70a2c0",
-   "kind": "device",
-   "group": "Lab and handheld tools"
+   "kind": "sensor",
+   "group": "Lab instruments"
   },
   {
    "id": "OBJ-pir_am312",
@@ -1530,7 +1522,7 @@
    "credit": "\"Small PIR Sensor (AM312)\" by jamie3d (Sketchfab), https://sketchfab.com/3d-models/ad4cec4d698044909349c57b27854b9d, CC BY 4.0, obtained from Objaverse (allenai/objaverse). Changes: scaled to a typical real size (0.016 m largest side), recentred, compressed, textures resized.",
    "page": "https://sketchfab.com/3d-models/ad4cec4d698044909349c57b27854b9d",
    "kind": "sensor",
-   "group": "Light, heat and presence"
+   "group": "Thermal and presence"
   },
   {
    "id": "OBJ-speakers_pair",
@@ -1555,7 +1547,7 @@
    "credit": "\"Speakers\" by ArnauRocherAlcayde (Sketchfab), https://sketchfab.com/3d-models/1bd4e460815147d8b539a0c158c0877e, CC BY 4.0, obtained from Objaverse (allenai/objaverse). Changes: scaled to a typical real size (0.45 m largest side), recentred, compressed, textures resized. Changes 2026-11-12: meshes merged by material (the same triangles).",
    "page": "https://sketchfab.com/3d-models/1bd4e460815147d8b539a0c158c0877e",
    "kind": "device",
-   "group": "Speakers"
+   "group": "Speakers and routers"
   },
   {
    "id": "SR-TV_a01",
@@ -1667,7 +1659,7 @@
    "credit": "\"dishware_glass_tumbler_a01\" by NVIDIA (NVIDIA SimReady), https://huggingface.co/datasets/nvidia/simready-assets/tree/main/dishware_glass_tumbler_a01, CC BY 4.0. Changes: converted from OpenUSD to GLB with Blender 4.0.2 (UsdPreviewSurface materials; MDL shaders not carried over). Modified for the SenseWeaver library: scaled to real size, recentred, compressed, textures resized.",
    "page": "https://huggingface.co/datasets/nvidia/simready-assets/tree/main/dishware_glass_tumbler_a01",
    "kind": "object",
-   "group": "Liquids and containers"
+   "group": "Containers and liquids"
   },
   {
    "id": "SR-dishware_glass_wine_a01",
@@ -1692,7 +1684,7 @@
    "credit": "\"dishware_glass_wine_a01\" by NVIDIA (NVIDIA SimReady), https://huggingface.co/datasets/nvidia/simready-assets/tree/main/dishware_glass_wine_a01, CC BY 4.0. Changes: converted from OpenUSD to GLB with Blender 4.0.2 (UsdPreviewSurface materials; MDL shaders not carried over). Modified for the SenseWeaver library: scaled to real size, recentred, compressed, textures resized.",
    "page": "https://huggingface.co/datasets/nvidia/simready-assets/tree/main/dishware_glass_wine_a01",
    "kind": "object",
-   "group": "Liquids and containers"
+   "group": "Containers and liquids"
   },
   {
    "id": "SR-kitchenware_jug_a01",
@@ -1717,7 +1709,7 @@
    "credit": "\"kitchenware_jug_a01\" by NVIDIA (NVIDIA SimReady), https://huggingface.co/datasets/nvidia/simready-assets/tree/main/kitchenware_jug_a01, CC BY 4.0. Changes: converted from OpenUSD to GLB with Blender 4.0.2 (UsdPreviewSurface materials; MDL shaders not carried over). Modified for the SenseWeaver library: scaled to real size, recentred, compressed, textures resized.",
    "page": "https://huggingface.co/datasets/nvidia/simready-assets/tree/main/kitchenware_jug_a01",
    "kind": "object",
-   "group": "Liquids and containers"
+   "group": "Containers and liquids"
   },
   {
    "id": "SR-kitchenware_kettle_a01",
@@ -1742,7 +1734,7 @@
    "credit": "\"kitchenware_kettle_a01\" by NVIDIA (NVIDIA SimReady), https://huggingface.co/datasets/nvidia/simready-assets/tree/main/kitchenware_kettle_a01, CC BY 4.0. Changes: converted from OpenUSD to GLB with Blender 4.0.2 (UsdPreviewSurface materials; MDL shaders not carried over). Modified for the SenseWeaver library: scaled to real size, recentred, compressed, textures resized.",
    "page": "https://huggingface.co/datasets/nvidia/simready-assets/tree/main/kitchenware_kettle_a01",
    "kind": "object",
-   "group": "Liquids and containers"
+   "group": "Containers and liquids"
   },
   {
    "id": "SR-dishware_plastic_cup_a01",
@@ -1767,7 +1759,7 @@
    "credit": "\"dishware_plastic_cup_a01\" by NVIDIA (NVIDIA SimReady), https://huggingface.co/datasets/nvidia/simready-assets/tree/main/dishware_plastic_cup_a01, CC BY 4.0. Changes: converted from OpenUSD to GLB with Blender 4.0.2 (UsdPreviewSurface materials; MDL shaders not carried over); 2 textures downscaled to at most 2048 px. Modified for the SenseWeaver library: scaled to real size, recentred, compressed, textures resized.",
    "page": "https://huggingface.co/datasets/nvidia/simready-assets/tree/main/dishware_plastic_cup_a01",
    "kind": "object",
-   "group": "Liquids and containers"
+   "group": "Containers and liquids"
   },
   {
    "id": "OBJ-kitchen_unit",
@@ -1823,7 +1815,7 @@
    "credit": "\"Tablet\" by Nenked (Sketchfab), https://sketchfab.com/3d-models/tablet-6dd89a14a2fa46f78a99138e0431565a, CC BY 4.0. Changes: removed baseColorTexture, emissiveTexture from material Screen (the screen showed a Blender UI screenshot); plain colour instead. Modified for the SenseWeaver library: scaled to real size, recentred, compressed, textures resized.",
    "page": "https://sketchfab.com/3d-models/tablet-6dd89a14a2fa46f78a99138e0431565a",
    "kind": "device",
-   "group": "Lab and handheld tools"
+   "group": "Phones and computers"
   },
   {
    "id": "SR-appliance_toaster_a01",
@@ -1876,7 +1868,7 @@
    "credit": "\"cleaning_towel_a01\" by NVIDIA (SimReady), https://huggingface.co/datasets/nvidia/simready-assets/tree/main/cleaning_towel_a01, CC BY 4.0. Changes: converted from OpenUSD to glTF with Blender 4.0.2, textures capped at 2048 px; for the SenseWeaver library recentred, compressed, textures resized.",
    "page": "https://huggingface.co/datasets/nvidia/simready-assets/tree/main/cleaning_towel_a01",
    "kind": "object",
-   "group": "Clothing and worn items"
+   "group": "Clothing and textiles"
   },
   {
    "id": "OBJ-cotbed",
@@ -2030,7 +2022,7 @@
    "credit": "\"[CC0] Set of Electronic Components\" by literallylara (Sketchfab), https://sketchfab.com/3d-models/f4cb777b4ea3490587008e24b61bcf75, CC BY 4.0, obtained from Objaverse (allenai/objaverse). Changes: scaled to a typical real size (0.12 m largest side), recentred, compressed, textures resized.",
    "page": "https://sketchfab.com/3d-models/f4cb777b4ea3490587008e24b61bcf75",
    "kind": "device",
-   "group": "Boards and modules"
+   "group": "Boards and parts"
   },
   {
    "id": "PH-lightbulb_01",
@@ -2142,7 +2134,7 @@
    "credit": "SenseWeaver lab, written with sand3d",
    "page": null,
    "kind": "device",
-   "group": "Phones and wearables"
+   "group": "Wearables"
   },
   {
    "id": "PH-digital_wrist_watch",
@@ -2167,7 +2159,7 @@
    "credit": "\"Digital Wrist Watch\" by Adrian C (Poly Haven), https://polyhaven.com/a/digital_wrist_watch, CC0 1.0.",
    "page": "https://polyhaven.com/a/digital_wrist_watch",
    "kind": "device",
-   "group": "Phones and wearables"
+   "group": "Wearables"
   },
   {
    "id": "W10",
@@ -2201,7 +2193,7 @@
    "credit": "\"Earbuds\" by doorbin (Sketchfab), https://sketchfab.com/3d-models/earbuds-42a41fbdb34449ffb79c805c87d2b437, CC BY 4.0. Modified for the SenseWeaver library: scaled to real size, recentred, compressed, textures resized.",
    "page": "https://sketchfab.com/3d-models/earbuds-42a41fbdb34449ffb79c805c87d2b437",
    "kind": "device",
-   "group": "Phones and wearables"
+   "group": "Wearables"
   },
   {
    "id": "SR-misc_eyeGlasses_a01",
@@ -2225,8 +2217,8 @@
    "author": "NVIDIA",
    "credit": "\"misc_eyeGlasses_a01\" by NVIDIA (NVIDIA SimReady), https://huggingface.co/datasets/nvidia/simready-assets/tree/main/misc_eyeGlasses_a01, CC BY 4.0. Changes: converted from OpenUSD to GLB with Blender 4.0.2 (UsdPreviewSurface materials; MDL shaders not carried over); 1 textures downscaled to at most 2048 px. Modified for the SenseWeaver library: scaled to real size, recentred, compressed, textures resized.",
    "page": "https://huggingface.co/datasets/nvidia/simready-assets/tree/main/misc_eyeGlasses_a01",
-   "kind": "object",
-   "group": "Clothing and worn items"
+   "kind": "device",
+   "group": "Wearables"
   },
   {
    "id": "OBJ-eyeball",
@@ -2276,7 +2268,7 @@
    "credit": "\"Fitness Tracker\" by vadim_123_111 (Sketchfab), https://sketchfab.com/3d-models/fitness-tracker-7cc86bf9d37c41948e7aca65901b0a93, CC BY 4.0. Modified for the SenseWeaver library: scaled to real size, recentred, compressed, textures resized.",
    "page": "https://sketchfab.com/3d-models/fitness-tracker-7cc86bf9d37c41948e7aca65901b0a93",
    "kind": "device",
-   "group": "Phones and wearables"
+   "group": "Wearables"
   },
   {
    "id": "OBJ-face_mask",
@@ -2301,7 +2293,7 @@
    "credit": "\"Generic Face Mask\" by GabSith (Sketchfab), https://sketchfab.com/3d-models/2a25fd6b8652450fb4e2d22711148088, CC BY 4.0, obtained from Objaverse (allenai/objaverse). Changes: scaled to a typical real size (0.175 m largest side), recentred, compressed, textures resized.",
    "page": "https://sketchfab.com/3d-models/2a25fd6b8652450fb4e2d22711148088",
    "kind": "object",
-   "group": "Clothing and worn items"
+   "group": "Clothing and textiles"
   },
   {
    "id": "W26",
@@ -2331,7 +2323,7 @@
    "credit": "\"Glasses\" by AlbertVictory (Sketchfab), https://sketchfab.com/3d-models/glasses-4b8a1e54f3084c63828fe8c324198aec, CC BY 4.0. Modified for the SenseWeaver library: scaled to real size, recentred, compressed, textures resized.",
    "page": "https://sketchfab.com/3d-models/glasses-4b8a1e54f3084c63828fe8c324198aec",
    "kind": "device",
-   "group": "Phones and wearables"
+   "group": "Wearables"
   },
   {
    "id": "H31",
@@ -2381,7 +2373,7 @@
    "credit": "\"Headphones\" by re1monsen (Sketchfab), https://sketchfab.com/3d-models/b12a7fb702804cc19537047a033fe0d9, CC BY 4.0, obtained from Objaverse (allenai/objaverse). Changes: scaled to a typical real size (0.2 m largest side), recentred, compressed, textures resized.",
    "page": "https://sketchfab.com/3d-models/b12a7fb702804cc19537047a033fe0d9",
    "kind": "device",
-   "group": "Phones and wearables"
+   "group": "Wearables"
   },
   {
    "id": "OBJ-hearing_aids",
@@ -2408,7 +2400,7 @@
    "credit": "\"Hearing Aids Low Poly\" by daniel.saucedo (Sketchfab), https://sketchfab.com/3d-models/6fbba786f8904e42846d9fa9a190d3d3, CC BY 4.0, obtained from Objaverse (allenai/objaverse). Changes: scaled to a typical real size (0.035 m largest side), recentred, compressed, textures resized.",
    "page": "https://sketchfab.com/3d-models/6fbba786f8904e42846d9fa9a190d3d3",
    "kind": "device",
-   "group": "Phones and wearables"
+   "group": "Wearables"
   },
   {
    "id": "OBJ-hoodie",
@@ -2433,7 +2425,7 @@
    "credit": "\"Hoodie\" by Badboy17Aiden (Sketchfab), https://sketchfab.com/3d-models/6dca9cd855a8441881f0b324236cf325, CC BY 4.0, obtained from Objaverse (allenai/objaverse). Changes: scaled to a typical real size (0.72 m largest side), recentred, compressed, textures resized.",
    "page": "https://sketchfab.com/3d-models/6dca9cd855a8441881f0b324236cf325",
    "kind": "object",
-   "group": "Clothing and worn items"
+   "group": "Clothing and textiles"
   },
   {
    "id": "OBJ-human_ear",
@@ -2507,8 +2499,8 @@
    "author": "hclark23",
    "credit": "\"iChiP Wristband\" by hclark23 (Sketchfab), https://sketchfab.com/3d-models/ichip-wristband-c70e67c11c934fb5b2aa5cc510220ab8, CC BY 4.0. Modified for the SenseWeaver library: scaled to real size, recentred, compressed, textures resized.",
    "page": "https://sketchfab.com/3d-models/ichip-wristband-c70e67c11c934fb5b2aa5cc510220ab8",
-   "kind": "sensor",
-   "group": "Light, heat and presence"
+   "kind": "device",
+   "group": "Wearables"
   },
   {
    "id": "B08",
@@ -2558,7 +2550,7 @@
    "credit": "\"Medical/Surgical Mask\" by bright_moon (Sketchfab), https://sketchfab.com/3d-models/f54ed08e35ba40d4a67fb0fce1cbf27e, CC BY 4.0, obtained from Objaverse (allenai/objaverse). Changes: scaled to a typical real size (0.175 m largest side), recentred, compressed, textures resized.",
    "page": "https://sketchfab.com/3d-models/f54ed08e35ba40d4a67fb0fce1cbf27e",
    "kind": "object",
-   "group": "Clothing and worn items"
+   "group": "Clothing and textiles"
   },
   {
    "id": "HUM-adult",
@@ -2722,7 +2714,7 @@
    "credit": "\"Pearl Necklace\" by C.U.V (Sketchfab), https://sketchfab.com/3d-models/badddc19523f4dc08344e8da5b143dae, CC BY 4.0, obtained from Objaverse (allenai/objaverse). Changes: scaled to a typical real size (0.2 m largest side), recentred, compressed, textures resized.",
    "page": "https://sketchfab.com/3d-models/badddc19523f4dc08344e8da5b143dae",
    "kind": "object",
-   "group": "Clothing and worn items"
+   "group": "Clothing and textiles"
   },
   {
    "id": "B05",
@@ -2803,7 +2795,7 @@
    "credit": "\"Ring\" by Clark.Meade (Sketchfab), https://sketchfab.com/3d-models/ring-ec7ca19df70b4b9e9d56f2a2c91dc401, CC BY 4.0. Modified for the SenseWeaver library: scaled to real size, recentred, compressed, textures resized.",
    "page": "https://sketchfab.com/3d-models/ring-ec7ca19df70b4b9e9d56f2a2c91dc401",
    "kind": "device",
-   "group": "Phones and wearables"
+   "group": "Wearables"
   },
   {
    "id": "OBJ-sneakers",
@@ -2828,7 +2820,7 @@
    "credit": "\"sneakers\" by abazibiz (Sketchfab), https://sketchfab.com/3d-models/689c29ec3a8a4f44b32f616bcb97cfaa, CC BY 4.0, obtained from Objaverse (allenai/objaverse). Changes: scaled to a typical real size (0.29 m largest side), recentred, compressed, textures resized; base-colour textures replaced by their mean colour (printed brand marks removed).",
    "page": "https://sketchfab.com/3d-models/689c29ec3a8a4f44b32f616bcb97cfaa",
    "kind": "object",
-   "group": "Clothing and worn items"
+   "group": "Clothing and textiles"
   },
   {
    "id": "OBJ-sony_mdr7506",
@@ -2853,7 +2845,7 @@
    "credit": "\"Sony MDR-7506 Headphones\" by AndreiVNK (Sketchfab), https://sketchfab.com/3d-models/05735b74d3524f00b648231138122a28, CC BY 4.0, obtained from Objaverse (allenai/objaverse). Changes: scaled to a typical real size (0.2 m largest side), recentred, compressed, textures resized.",
    "page": "https://sketchfab.com/3d-models/05735b74d3524f00b648231138122a28",
    "kind": "device",
-   "group": "Phones and wearables"
+   "group": "Wearables"
   },
   {
    "id": "OBJ-surgical_mask",
@@ -2878,7 +2870,7 @@
    "credit": "\"surgical mask\" by samuelsurovic (Sketchfab), https://sketchfab.com/3d-models/9a0166cd649a4d76bde85fc0ae755dfa, CC BY 4.0, obtained from Objaverse (allenai/objaverse). Changes: scaled to a typical real size (0.175 m largest side), recentred, compressed, textures resized.",
    "page": "https://sketchfab.com/3d-models/9a0166cd649a4d76bde85fc0ae755dfa",
    "kind": "object",
-   "group": "Clothing and worn items"
+   "group": "Clothing and textiles"
   },
   {
    "id": "OBJ-tshirt_2",
@@ -2903,7 +2895,7 @@
    "credit": "\"T- Shirt\" by Tha_Colossal_Kid (Sketchfab), https://sketchfab.com/3d-models/355043f9aa2647d7b6963ba64ae949e5, CC BY 4.0, obtained from Objaverse (allenai/objaverse). Changes: scaled to a typical real size (0.72 m largest side), recentred, compressed, textures resized.",
    "page": "https://sketchfab.com/3d-models/355043f9aa2647d7b6963ba64ae949e5",
    "kind": "object",
-   "group": "Clothing and worn items"
+   "group": "Clothing and textiles"
   },
   {
    "id": "OBJ-tshirt",
@@ -2928,7 +2920,7 @@
    "credit": "\"T-shirt\" by Hyperrealitystudio (Sketchfab), https://sketchfab.com/3d-models/7c8a4dede482474fa5a74f24c6fc5e81, CC BY 4.0, obtained from Objaverse (allenai/objaverse). Changes: scaled to a typical real size (0.72 m largest side), recentred, compressed, textures resized.",
    "page": "https://sketchfab.com/3d-models/7c8a4dede482474fa5a74f24c6fc5e81",
    "kind": "object",
-   "group": "Clothing and worn items"
+   "group": "Clothing and textiles"
   },
   {
    "id": "S3D-myo_armband",
@@ -2955,7 +2947,7 @@
    "credit": "SenseWeaver lab, written with sand3d Changes 2026-11-12: meshes merged by material (the same triangles).",
    "page": null,
    "kind": "device",
-   "group": "Phones and wearables"
+   "group": "Wearables"
   },
   {
    "id": "W27",
@@ -2982,7 +2974,7 @@
    "credit": "\"VR Headset Free Model\" by Vitamin (Sketchfab), https://sketchfab.com/3d-models/vr-headset-free-model-51b8dbff65e247979f068914f6197909, CC BY 4.0. Modified for the SenseWeaver library: scaled to real size, recentred, compressed, textures resized.",
    "page": "https://sketchfab.com/3d-models/vr-headset-free-model-51b8dbff65e247979f068914f6197909",
    "kind": "device",
-   "group": "Phones and wearables"
+   "group": "Wearables"
   },
   {
    "id": "W01",
@@ -3016,7 +3008,7 @@
    "credit": "\"Wrist watch (smartWatch)\" by Mohit Batta (Sketchfab), https://sketchfab.com/3d-models/wrist-watch-smartwatch-c896964ab7274bff810ac5ae9165cf8c, CC BY 4.0. Modified for the SenseWeaver library: scaled to real size, recentred, compressed, textures resized.",
    "page": "https://sketchfab.com/3d-models/wrist-watch-smartwatch-c896964ab7274bff810ac5ae9165cf8c",
    "kind": "device",
-   "group": "Phones and wearables"
+   "group": "Wearables"
   },
   {
    "id": "OBJ-hdd_35",
@@ -3084,7 +3076,7 @@
    "credit": "\"Arduino Uno\" by kakaeka (Sketchfab), https://sketchfab.com/3d-models/775a2bf901a74fd190f175f5f0dcf2d0, CC BY 4.0, obtained from Objaverse (allenai/objaverse). Changes: scaled to a typical real size (0.0686 m largest side), recentred, compressed, textures resized. Changes 2026-11-12: meshes merged by material (the same triangles).",
    "page": "https://sketchfab.com/3d-models/775a2bf901a74fd190f175f5f0dcf2d0",
    "kind": "device",
-   "group": "Boards and modules"
+   "group": "Boards and parts"
   },
   {
    "id": "SR-chair_office_amf_black_a01",
@@ -3113,8 +3105,8 @@
    "author": "NVIDIA",
    "credit": "\"chair_office_amf_black_a01\" by NVIDIA (NVIDIA SimReady), https://huggingface.co/datasets/nvidia/simready-assets/tree/main/chair_office_amf_black_a01, CC BY 4.0. Changes: converted from OpenUSD to GLB with Blender 4.0.2 (UsdPreviewSurface materials; MDL shaders not carried over). Modified for the SenseWeaver library: scaled to real size, recentred, compressed, textures resized.",
    "page": "https://huggingface.co/datasets/nvidia/simready-assets/tree/main/chair_office_amf_black_a01",
-   "kind": "object",
-   "group": "Appliances and electronics"
+   "kind": "environment",
+   "group": "Rooms and furniture"
   },
   {
    "id": "SR-computer_desktop_tower_a01",
@@ -3197,7 +3189,7 @@
    "credit": "\"ID Card Model\" by Johana-PS (Sketchfab), https://sketchfab.com/3d-models/5addf1256a404b7a82c380bb2d22f186, CC BY 4.0, obtained from Objaverse (allenai/objaverse). Changes: scaled to a typical real size (0.0856 m largest side), recentred, compressed, textures resized.",
    "page": "https://sketchfab.com/3d-models/5addf1256a404b7a82c380bb2d22f186",
    "kind": "object",
-   "group": "Tags and cards"
+   "group": "Clothing and textiles"
   },
   {
    "id": "SR-computer_keyboard_a01",
@@ -3372,7 +3364,7 @@
    "credit": "\"water_cooler_a01\" by NVIDIA (NVIDIA SimReady), https://huggingface.co/datasets/nvidia/simready-assets/tree/main/water_cooler_a01, CC BY 4.0. Changes: converted from OpenUSD to GLB with Blender 4.0.2 (UsdPreviewSurface materials; MDL shaders not carried over). Modified for the SenseWeaver library: scaled to real size, recentred, compressed, textures resized.",
    "page": "https://huggingface.co/datasets/nvidia/simready-assets/tree/main/water_cooler_a01",
    "kind": "object",
-   "group": "Liquids and containers"
+   "group": "Containers and liquids"
   },
   {
    "id": "OBJ-meeting_table",
@@ -3421,8 +3413,8 @@
    "author": "DAR_win",
    "credit": "\"Laser pointer\" by DAR_win (Sketchfab), https://sketchfab.com/3d-models/e290c87954774e3eb26fcc550e2b6b37, CC BY 4.0, obtained from Objaverse (allenai/objaverse). Changes: scaled to a typical real size (0.14 m largest side), recentred, compressed, textures resized.",
    "page": "https://sketchfab.com/3d-models/e290c87954774e3eb26fcc550e2b6b37",
-   "kind": "device",
-   "group": "Lab and handheld tools"
+   "kind": "sensor",
+   "group": "Cameras, LiDAR and light"
   },
   {
    "id": "PH-potted_plant_02",
@@ -3460,8 +3452,8 @@
    "author": "Rico Cilliers",
    "credit": "\"Potted Plant 02\" by Rico Cilliers (Poly Haven), https://polyhaven.com/a/potted_plant_02, CC0 1.0.",
    "page": "https://polyhaven.com/a/potted_plant_02",
-   "kind": "object",
-   "group": "Food and plants"
+   "kind": "environment",
+   "group": "Rooms and furniture"
   },
   {
    "id": "X78",
@@ -3494,7 +3486,7 @@
    "credit": "\"Laptop\" by Aullwen (Sketchfab), https://sketchfab.com/3d-models/laptop-7d870e900889481395b4a575b9fa8c3e, CC BY 4.0. Modified for the SenseWeaver library: scaled to real size, recentred, compressed, textures resized.",
    "page": "https://sketchfab.com/3d-models/laptop-7d870e900889481395b4a575b9fa8c3e",
    "kind": "device",
-   "group": "Lab and handheld tools"
+   "group": "Phones and computers"
   },
   {
    "id": "PH-mounted_fluorescent_lights",
@@ -3652,7 +3644,7 @@
    "credit": "\"Smartphone\" by Naudaff3D (Sketchfab), https://sketchfab.com/3d-models/smartphone-793ce4333ddb4cb8ab30c6b1da96df81, CC BY 4.0. Modified for the SenseWeaver library: scaled to real size, recentred, compressed, textures resized.",
    "page": "https://sketchfab.com/3d-models/smartphone-793ce4333ddb4cb8ab30c6b1da96df81",
    "kind": "device",
-   "group": "Phones and wearables"
+   "group": "Phones and computers"
   },
   {
    "id": "SR-detector_smoke_fire_a01",
@@ -3688,8 +3680,8 @@
    "author": "NVIDIA",
    "credit": "\"detector_smoke_fire_a01\" by NVIDIA (NVIDIA SimReady), https://huggingface.co/datasets/nvidia/simready-assets/tree/main/detector_smoke_fire_a01, CC BY 4.0. Changes: converted from OpenUSD to GLB with Blender 4.0.2 (UsdPreviewSurface materials; MDL shaders not carried over); 12 textures downscaled to at most 2048 px; decimated from 165949 to 79999 triangles with Blender 4.0.2 (collapse, ratio 0.482). Modified for the SenseWeaver library: scaled to real size, recentred, compressed, textures resized.",
    "page": "https://huggingface.co/datasets/nvidia/simready-assets/tree/main/detector_smoke_fire_a01",
-   "kind": "device",
-   "group": "Phones and wearables"
+   "kind": "sensor",
+   "group": "Thermal and presence"
   },
   {
    "id": "S3D-adxl345_breakout",
@@ -3714,7 +3706,7 @@
    "credit": "SenseWeaver lab, written with sand3d",
    "page": null,
    "kind": "sensor",
-   "group": "Motion (IMU)"
+   "group": "Vibration and motion"
   },
   {
    "id": "OBJ-optical_spectrometer",
@@ -3738,8 +3730,8 @@
    "author": "Virtual Museums of Małopolska",
    "credit": "\"An optical spectrometer\" by WirtualneMuzeaMalopolski (Sketchfab), https://sketchfab.com/3d-models/1cb673f9f1044907a6261e4bb8a63464, CC0 1.0, obtained from Objaverse (allenai/objaverse). Changes: scaled to a typical real size (0.45 m largest side), recentred, compressed, textures resized.",
    "page": "https://sketchfab.com/3d-models/1cb673f9f1044907a6261e4bb8a63464",
-   "kind": "device",
-   "group": "Lab and handheld tools"
+   "kind": "sensor",
+   "group": "Lab instruments"
   },
   {
    "id": "SR-bottle_laboratory_b01",
@@ -3764,7 +3756,7 @@
    "credit": "\"bottle_laboratory_b01\" by NVIDIA (NVIDIA SimReady), https://huggingface.co/datasets/nvidia/simready-assets/tree/main/bottle_laboratory_b01, CC BY 4.0. Changes: converted from OpenUSD to GLB with Blender 4.0.2 (UsdPreviewSurface materials; MDL shaders not carried over); 3 textures downscaled to at most 2048 px. Modified for the SenseWeaver library: scaled to real size, recentred, compressed, textures resized.",
    "page": "https://huggingface.co/datasets/nvidia/simready-assets/tree/main/bottle_laboratory_b01",
    "kind": "object",
-   "group": "Liquids and containers"
+   "group": "Containers and liquids"
   },
   {
    "id": "SR-bottle_laboratory_c01",
@@ -3789,7 +3781,7 @@
    "credit": "\"bottle_laboratory_c01\" by NVIDIA (NVIDIA SimReady), https://huggingface.co/datasets/nvidia/simready-assets/tree/main/bottle_laboratory_c01, CC BY 4.0. Changes: converted from OpenUSD to GLB with Blender 4.0.2 (UsdPreviewSurface materials; MDL shaders not carried over); 7 textures downscaled to at most 2048 px. Modified for the SenseWeaver library: scaled to real size, recentred, compressed, textures resized.",
    "page": "https://huggingface.co/datasets/nvidia/simready-assets/tree/main/bottle_laboratory_c01",
    "kind": "object",
-   "group": "Liquids and containers"
+   "group": "Containers and liquids"
   },
   {
    "id": "S3D-bk_4810",
@@ -3814,7 +3806,7 @@
    "credit": "SenseWeaver lab, written with sand3d",
    "page": null,
    "kind": "sensor",
-   "group": "Vibration and contact"
+   "group": "Vibration and motion"
   },
   {
    "id": "S3D-dwm1000_board",
@@ -3839,7 +3831,7 @@
    "credit": "SenseWeaver lab, written with sand3d",
    "page": null,
    "kind": "sensor",
-   "group": "Radio parts"
+   "group": "Radar and radio"
   },
   {
    "id": "OBJ-drone_control_pcb",
@@ -3864,7 +3856,7 @@
    "credit": "\"Drone Control PCB v3\" by Plasmabot (Sketchfab), https://sketchfab.com/3d-models/839dfadc63cf42a3a50e7bfb04f3979e, CC BY 4.0, obtained from Objaverse (allenai/objaverse). Changes: scaled to a typical real size (0.05 m largest side), recentred, compressed, textures resized. Changes 2026-11-12: meshes merged by material (the same triangles).",
    "page": "https://sketchfab.com/3d-models/839dfadc63cf42a3a50e7bfb04f3979e",
    "kind": "device",
-   "group": "Boards and modules"
+   "group": "Boards and parts"
   },
   {
    "id": "SR-engineAssembly_electric_engine_a01",
@@ -3891,8 +3883,8 @@
    "author": null,
    "credit": "\"engineAssembly_electric_engine_a01\" by NVIDIA (SimReady), https://huggingface.co/datasets/nvidia/simready-assets/tree/main/engineAssembly_electric_engine_a01, CC BY 4.0. Changes: converted from OpenUSD to glTF with Blender 4.0.2, textures capped at 2048 px; for the SenseWeaver library recentred, compressed, textures resized. Changes 2026-11-12: meshes merged by material; simplified with meshoptimizer (simplifyWithAttributes: normals, UV and colours weigh in; error 0.002 of each part's size; borders locked).",
    "page": "https://huggingface.co/datasets/nvidia/simready-assets/tree/main/engineAssembly_electric_engine_a01",
-   "kind": "environment",
-   "group": "Industry"
+   "kind": "object",
+   "group": "Machines"
   },
   {
    "id": "S3D-esp32_devkit",
@@ -3917,7 +3909,7 @@
    "credit": "SenseWeaver lab, written with sand3d Changes 2026-11-12: meshes merged by material (the same triangles).",
    "page": null,
    "kind": "sensor",
-   "group": "Radio parts"
+   "group": "Radar and radio"
   },
   {
    "id": "S3D-usrp_b210",
@@ -3941,8 +3933,8 @@
    "author": "SenseWeaver lab",
    "credit": "SenseWeaver lab, written with sand3d",
    "page": null,
-   "kind": "device",
-   "group": "Radio devices"
+   "kind": "sensor",
+   "group": "Radar and radio"
   },
   {
    "id": "S3D-usrp_n210",
@@ -3966,8 +3958,8 @@
    "author": "SenseWeaver lab",
    "credit": "SenseWeaver lab, written with sand3d",
    "page": null,
-   "kind": "device",
-   "group": "Radio devices"
+   "kind": "sensor",
+   "group": "Radar and radio"
   },
   {
    "id": "OBJ-flir_e5",
@@ -3991,8 +3983,8 @@
    "author": "rubiez",
    "credit": "\"FLIR E5\" by rubiez (Sketchfab), https://sketchfab.com/3d-models/c5c37e8cd607424fbdb06c7ae2924924, CC BY 4.0, obtained from Objaverse (allenai/objaverse). Changes: scaled to its real size (0.244 m largest side), recentred, compressed, textures resized; base-colour textures replaced by their mean colour (printed brand marks removed).",
    "page": "https://sketchfab.com/3d-models/c5c37e8cd607424fbdb06c7ae2924924",
-   "kind": "device",
-   "group": "Cameras and LiDAR"
+   "kind": "sensor",
+   "group": "Thermal and presence"
   },
   {
    "id": "S3D-hc_sr04",
@@ -4017,7 +4009,7 @@
    "credit": "SenseWeaver lab, written with sand3d",
    "page": null,
    "kind": "sensor",
-   "group": "Ultrasound"
+   "group": "Acoustic and ultrasound"
   },
   {
    "id": "OBJ-horseshoe_magnet",
@@ -4045,8 +4037,8 @@
    "author": "ArchieCGD",
    "credit": "\"Horseshoe Magnet\" by ArchieCGD (Sketchfab), https://sketchfab.com/3d-models/9daa7e197807443cab2f1953372f92f2, CC BY 4.0, obtained from Objaverse (allenai/objaverse). Changes: scaled to a typical real size (0.08 m largest side), recentred, compressed, textures resized.",
    "page": "https://sketchfab.com/3d-models/9daa7e197807443cab2f1953372f92f2",
-   "kind": "object",
-   "group": "Tags and cards"
+   "kind": "sensor",
+   "group": "Magnetic"
   },
   {
    "id": "OBJ-laser_module_dummy",
@@ -4070,8 +4062,8 @@
    "author": "YouniqueĪdeaStudio",
    "credit": "\"Laser Module - DUMMY\" by sinnervoncrawsz (Sketchfab), https://sketchfab.com/3d-models/8595fbe44cd04dae9f3f9935cde9093c, CC BY 4.0, obtained from Objaverse (allenai/objaverse). Changes: scaled to a typical real size (0.044 m largest side), recentred, compressed, textures resized.",
    "page": "https://sketchfab.com/3d-models/8595fbe44cd04dae9f3f9935cde9093c",
-   "kind": "device",
-   "group": "Lab and handheld tools"
+   "kind": "sensor",
+   "group": "Cameras, LiDAR and light"
   },
   {
    "id": "L33",
@@ -4125,7 +4117,7 @@
    "credit": "\"Metal Tool Chest\" by Yann Kervran, John Hutcheson (Poly Haven), https://polyhaven.com/a/metal_tool_chest, CC0 1.0.",
    "page": "https://polyhaven.com/a/metal_tool_chest",
    "kind": "environment",
-   "group": "Industry"
+   "group": "Factory fixtures"
   },
   {
    "id": "S3D-mlx90640_breakout",
@@ -4150,7 +4142,7 @@
    "credit": "SenseWeaver lab, written with sand3d",
    "page": null,
    "kind": "sensor",
-   "group": "Light, heat and presence"
+   "group": "Thermal and presence"
   },
   {
    "id": "S3D-mpu6050_gy521",
@@ -4175,7 +4167,7 @@
    "credit": "SenseWeaver lab, written with sand3d",
    "page": null,
    "kind": "sensor",
-   "group": "Motion (IMU)"
+   "group": "Vibration and motion"
   },
   {
    "id": "S3D-murata_7bb27",
@@ -4200,7 +4192,7 @@
    "credit": "SenseWeaver lab, written with sand3d",
    "page": null,
    "kind": "sensor",
-   "group": "Vibration and contact"
+   "group": "Vibration and motion"
   },
   {
    "id": "S3D-ma40s4s",
@@ -4225,7 +4217,7 @@
    "credit": "SenseWeaver lab, written with sand3d",
    "page": null,
    "kind": "sensor",
-   "group": "Ultrasound"
+   "group": "Acoustic and ultrasound"
   },
   {
    "id": "OBJ-nikon_d6",
@@ -4249,8 +4241,8 @@
    "author": "The Clipping Path Service, LLC.",
    "credit": "\"Nikon D6\" by theclippingpathservice (Sketchfab), https://sketchfab.com/3d-models/a258ee3070fe43abb8686cab42ef86d4, CC BY 4.0, obtained from Objaverse (allenai/objaverse). Changes: scaled to a typical real size (0.16 m largest side), recentred, compressed, textures resized. Changes 2026-11-12: meshes merged by material; simplified with meshoptimizer (simplifyWithAttributes: normals, UV and colours weigh in; error 0.0005 of each part's size; borders locked).",
    "page": "https://sketchfab.com/3d-models/a258ee3070fe43abb8686cab42ef86d4",
-   "kind": "device",
-   "group": "Cameras and LiDAR"
+   "kind": "sensor",
+   "group": "Cameras, LiDAR and light"
   },
   {
    "id": "S3D-pan_tilt_laser",
@@ -4274,8 +4266,8 @@
    "author": "SenseWeaver lab",
    "credit": "SenseWeaver lab, written with sand3d",
    "page": null,
-   "kind": "device",
-   "group": "Lab and handheld tools"
+   "kind": "sensor",
+   "group": "Cameras, LiDAR and light"
   },
   {
    "id": "S3D-photodiode_bpw34",
@@ -4300,7 +4292,7 @@
    "credit": "SenseWeaver lab, written with sand3d",
    "page": null,
    "kind": "sensor",
-   "group": "Light, heat and presence"
+   "group": "Cameras, LiDAR and light"
   },
   {
    "id": "S3D-pmd_310_101",
@@ -4325,7 +4317,7 @@
    "credit": "SenseWeaver lab, written with sand3d",
    "page": null,
    "kind": "sensor",
-   "group": "Vibration and contact"
+   "group": "Vibration and motion"
   },
   {
    "id": "OBJ-safety_goggles",
@@ -4352,7 +4344,7 @@
    "credit": "\"Safety Goggles\" by microsoft (Sketchfab), https://sketchfab.com/3d-models/355f1e119c33452ea9e2e8d306360435, CC BY 4.0, obtained from Objaverse (allenai/objaverse). Changes: scaled to a typical real size (0.17 m largest side), recentred, compressed, textures resized.",
    "page": "https://sketchfab.com/3d-models/355f1e119c33452ea9e2e8d306360435",
    "kind": "device",
-   "group": "Phones and wearables"
+   "group": "Wearables"
   },
   {
    "id": "S3D-respeaker_v2",
@@ -4377,7 +4369,7 @@
    "credit": "SenseWeaver lab, written with sand3d",
    "page": null,
    "kind": "sensor",
-   "group": "Microphones"
+   "group": "Acoustic and ultrasound"
   },
   {
    "id": "S3D-mini_solar_cell",
@@ -4402,7 +4394,7 @@
    "credit": "SenseWeaver lab, written with sand3d",
    "page": null,
    "kind": "sensor",
-   "group": "Light, heat and presence"
+   "group": "Cameras, LiDAR and light"
   },
   {
    "id": "A06",
@@ -4427,7 +4419,7 @@
    "credit": "\"Studio Microphone\" by CheBe (Sketchfab), https://sketchfab.com/3d-models/studio-microphone-104d0ec3f7cb4c4d8a60f13cd9bcbc29, CC BY 4.0. Changes: removed the 20 acoustic-foam wall panels around the microphone (a vocal-booth set; the library has its own acoustic-foam material) (materials foam; 12800 triangles). Modified for the SenseWeaver library: scaled to real size, recentred, compressed, textures resized. Changes 2026-11-12: meshes merged by material; simplified with meshoptimizer (simplifyWithAttributes: normals, UV and colours weigh in; error 0.0005 of each part's size; borders locked).",
    "page": "https://sketchfab.com/3d-models/studio-microphone-104d0ec3f7cb4c4d8a60f13cd9bcbc29",
    "kind": "sensor",
-   "group": "Microphones"
+   "group": "Acoustic and ultrasound"
   },
   {
    "id": "OBJ-jbl_lsr308",
@@ -4452,7 +4444,7 @@
    "credit": "\"Studio Monitor JBL LSR308\" by Kakobychno (Sketchfab), https://sketchfab.com/3d-models/7ad5a7d350884a258a7326dfee5fbf8a, CC BY 4.0, obtained from Objaverse (allenai/objaverse). Changes: scaled to a typical real size (0.42 m largest side), recentred, compressed, textures resized.",
    "page": "https://sketchfab.com/3d-models/7ad5a7d350884a258a7326dfee5fbf8a",
    "kind": "device",
-   "group": "Speakers"
+   "group": "Speakers and routers"
   },
   {
    "id": "SR-lighting_taskLight_linearStripBench_a01",
@@ -4476,8 +4468,8 @@
    "author": "NVIDIA",
    "credit": "\"lighting_taskLight_linearStripBench_a01\" by NVIDIA (NVIDIA SimReady), https://huggingface.co/datasets/nvidia/simready-assets/tree/main/lighting_taskLight_linearStripBench_a01, CC BY 4.0. Changes: converted from OpenUSD to GLB with Blender 4.0.2 (UsdPreviewSurface materials; MDL shaders not carried over). Modified for the SenseWeaver library: scaled to real size, recentred, compressed, textures resized.",
    "page": "https://huggingface.co/datasets/nvidia/simready-assets/tree/main/lighting_taskLight_linearStripBench_a01",
-   "kind": "environment",
-   "group": "Rooms and furniture"
+   "kind": "object",
+   "group": "Lights"
   },
   {
    "id": "S3D-ti_xwr1843boost",
@@ -4501,8 +4493,8 @@
    "author": "SenseWeaver lab",
    "credit": "SenseWeaver lab, written with sand3d Changes 2026-11-12: meshes merged by material (the same triangles).",
    "page": null,
-   "kind": "device",
-   "group": "Radio devices"
+   "kind": "sensor",
+   "group": "Radar and radio"
   },
   {
    "id": "S3D-ma40s4s_array_16x16",
@@ -4527,7 +4519,7 @@
    "credit": "SenseWeaver lab, written with sand3d Changes 2026-11-12: meshes merged by material (the same triangles).",
    "page": null,
    "kind": "sensor",
-   "group": "Ultrasound"
+   "group": "Acoustic and ultrasound"
   },
   {
    "id": "SR-container_vial_glass_a01",
@@ -4556,7 +4548,7 @@
    "credit": "\"container_vial_glass_a01\" by NVIDIA (NVIDIA SimReady), https://huggingface.co/datasets/nvidia/simready-assets/tree/main/container_vial_glass_a01, CC BY 4.0. Changes: converted from OpenUSD to GLB with Blender 4.0.2 (UsdPreviewSurface materials; MDL shaders not carried over); 4 textures downscaled to at most 2048 px. Modified for the SenseWeaver library: scaled to real size, recentred, compressed, textures resized.",
    "page": "https://huggingface.co/datasets/nvidia/simready-assets/tree/main/container_vial_glass_a01",
    "kind": "object",
-   "group": "Liquids and containers"
+   "group": "Containers and liquids"
   },
   {
    "id": "S3D-whip_antenna",
@@ -4581,7 +4573,7 @@
    "credit": "SenseWeaver lab, written with sand3d",
    "page": null,
    "kind": "sensor",
-   "group": "Radio parts"
+   "group": "Radar and radio"
   },
   {
    "id": "PH-side_table_01",
@@ -4666,8 +4658,8 @@
    "author": "NVIDIA",
    "credit": "\"device_blood_pressure_monitor_a01\" by NVIDIA (NVIDIA SimReady), https://huggingface.co/datasets/nvidia/simready-assets/tree/main/device_blood_pressure_monitor_a01, CC BY 4.0. Changes: converted from OpenUSD to GLB with Blender 4.0.2 (UsdPreviewSurface materials; MDL shaders not carried over); 15 textures downscaled to at most 2048 px; decimated from 340570 to 79986 triangles with Blender 4.0.2 (collapse, ratio 0.235). Modified for the SenseWeaver library: scaled to real size, recentred, compressed, textures resized.",
    "page": "https://huggingface.co/datasets/nvidia/simready-assets/tree/main/device_blood_pressure_monitor_a01",
-   "kind": "device",
-   "group": "Health devices"
+   "kind": "sensor",
+   "group": "Medical measurement"
   },
   {
    "id": "M13",
@@ -4929,8 +4921,8 @@
    "author": null,
    "credit": "\"device_otoscope_a01\" by NVIDIA (SimReady), https://huggingface.co/datasets/nvidia/simready-assets/tree/main/device_otoscope_a01, CC BY 4.0. Changes: converted from OpenUSD to glTF with Blender 4.0.2, textures capped at 2048 px; for the SenseWeaver library recentred, compressed, textures resized.",
    "page": "https://huggingface.co/datasets/nvidia/simready-assets/tree/main/device_otoscope_a01",
-   "kind": "device",
-   "group": "Health devices"
+   "kind": "sensor",
+   "group": "Medical measurement"
   },
   {
    "id": "SR-stethoscope_electronic_a01",
@@ -4954,8 +4946,8 @@
    "author": "NVIDIA",
    "credit": "\"stethoscope_electronic_a01\" by NVIDIA (NVIDIA SimReady), https://huggingface.co/datasets/nvidia/simready-assets/tree/main/stethoscope_electronic_a01, CC BY 4.0. Changes: converted from OpenUSD to GLB with Blender 4.0.2 (UsdPreviewSurface materials; MDL shaders not carried over); 15 textures downscaled to at most 2048 px. Modified for the SenseWeaver library: scaled to real size, recentred, compressed, textures resized.",
    "page": "https://huggingface.co/datasets/nvidia/simready-assets/tree/main/stethoscope_electronic_a01",
-   "kind": "device",
-   "group": "Health devices"
+   "kind": "sensor",
+   "group": "Medical measurement"
   },
   {
    "id": "SR-thermometer_fever_a01",
@@ -4979,8 +4971,8 @@
    "author": "NVIDIA",
    "credit": "\"thermometer_fever_a01\" by NVIDIA (NVIDIA SimReady), https://huggingface.co/datasets/nvidia/simready-assets/tree/main/thermometer_fever_a01, CC BY 4.0. Changes: converted from OpenUSD to GLB with Blender 4.0.2 (UsdPreviewSurface materials; MDL shaders not carried over); 5 textures downscaled to at most 2048 px. Modified for the SenseWeaver library: scaled to real size, recentred, compressed, textures resized.",
    "page": "https://huggingface.co/datasets/nvidia/simready-assets/tree/main/thermometer_fever_a01",
-   "kind": "device",
-   "group": "Health devices"
+   "kind": "sensor",
+   "group": "Medical measurement"
   },
   {
    "id": "R05",
@@ -5016,7 +5008,7 @@
    "credit": "\"3D Router\" by SanForge Studio (credited in the model's license.txt as Grand Dog Studio) (Sketchfab), https://sketchfab.com/3d-models/3d-router-fc90c018647c4fd1a3a9f62559bf67f0, CC BY 4.0. Modified for the SenseWeaver library: scaled to real size, recentred, compressed, textures resized.",
    "page": "https://sketchfab.com/3d-models/3d-router-fc90c018647c4fd1a3a9f62559bf67f0",
    "kind": "device",
-   "group": "Radio devices"
+   "group": "Speakers and routers"
   },
   {
    "id": "OBJ-e_scooter",
@@ -5040,8 +5032,8 @@
    "author": "Gest.lt",
    "credit": "\"Electric Scooter\" by gestLT (Sketchfab), https://sketchfab.com/3d-models/f3785071e9244d83ba311b7da48a1085, CC BY 4.0, obtained from Objaverse (allenai/objaverse). Changes: scaled to a typical real size (1.15 m largest side), recentred, compressed, textures resized.",
    "page": "https://sketchfab.com/3d-models/f3785071e9244d83ba311b7da48a1085",
-   "kind": "environment",
-   "group": "Streets and outdoors"
+   "kind": "device",
+   "group": "Vehicles and robots"
   },
   {
    "id": "S3D-barcode_scanner",
@@ -5065,8 +5057,8 @@
    "author": "SenseWeaver lab",
    "credit": "SenseWeaver lab, written with sand3d",
    "page": null,
-   "kind": "device",
-   "group": "Lab and handheld tools"
+   "kind": "sensor",
+   "group": "Cameras, LiDAR and light"
   },
   {
    "id": "T02",
@@ -5104,8 +5096,8 @@
    "author": "Stichting Consortium Beroepsonderwijs",
    "credit": "\"RFID read/write module RC522\" by Stichting Consortium Beroepsonderwijs (Sketchfab), https://sketchfab.com/3d-models/rfid-readwrite-module-rc522-09a7fab0dd574bd1bbaa267e78ffd996, CC BY 4.0. Modified for the SenseWeaver library: scaled to real size, recentred, compressed, textures resized. Changes 2026-11-12: meshes merged by material (the same triangles).",
    "page": "https://sketchfab.com/3d-models/rfid-readwrite-module-rc522-09a7fab0dd574bd1bbaa267e78ffd996",
-   "kind": "object",
-   "group": "Tags and cards"
+   "kind": "sensor",
+   "group": "RFID readers, antennas and tags"
   },
   {
    "id": "C02",
@@ -5140,8 +5132,8 @@
    "author": "Alexander Otterbeck, Yann Kervran",
    "credit": "Security Camera 01 by Alexander Otterbeck, Yann Kervran (Poly Haven), CC0 (no credit required). Modified for the SenseWeaver library: scaled to real size, recentred, compressed, textures resized.",
    "page": "https://polyhaven.com/a/security_camera_01",
-   "kind": "device",
-   "group": "Cameras and LiDAR"
+   "kind": "sensor",
+   "group": "Cameras, LiDAR and light"
   },
   {
    "id": "OBJ-shopping_cart",
@@ -5193,7 +5185,7 @@
    "credit": "\"container_bottle_glass_a01\" by NVIDIA (NVIDIA SimReady), https://huggingface.co/datasets/nvidia/simready-assets/tree/main/container_bottle_glass_a01, CC BY 4.0. Changes: converted from OpenUSD to GLB with Blender 4.0.2 (UsdPreviewSurface materials; MDL shaders not carried over); 3 textures downscaled to at most 2048 px. Modified for the SenseWeaver library: scaled to real size, recentred, compressed, textures resized.",
    "page": "https://huggingface.co/datasets/nvidia/simready-assets/tree/main/container_bottle_glass_a01",
    "kind": "object",
-   "group": "Liquids and containers"
+   "group": "Containers and liquids"
   },
   {
    "id": "OBJ-street_light_modern",
@@ -5305,7 +5297,7 @@
    "credit": "\"Food Kiwi 01\" by Oliver Harries (Poly Haven), https://polyhaven.com/a/food_kiwi_01, CC0 1.0.",
    "page": "https://polyhaven.com/a/food_kiwi_01",
    "kind": "object",
-   "group": "Food and plants"
+   "group": "Food"
   },
   {
    "id": "PH-lemon",
@@ -5330,7 +5322,7 @@
    "credit": "\"Lemon\" by Kuutti Siitonen (Poly Haven), https://polyhaven.com/a/lemon, CC0 1.0.",
    "page": "https://polyhaven.com/a/lemon",
    "kind": "object",
-   "group": "Food and plants"
+   "group": "Food"
   },
   {
    "id": "F26",
@@ -5420,7 +5412,7 @@
    "credit": "\"misc_bottle_corked_a01\" by NVIDIA (NVIDIA SimReady), https://huggingface.co/datasets/nvidia/simready-assets/tree/main/misc_bottle_corked_a01, CC BY 4.0. Changes: converted from OpenUSD to GLB with Blender 4.0.2 (UsdPreviewSurface materials; MDL shaders not carried over). Modified for the SenseWeaver library: scaled to real size, recentred, compressed, textures resized. Changes 2026-11-12: meshes merged by material; simplified with meshoptimizer (simplifyWithAttributes: normals, UV and colours weigh in; error 0.0005 of each part's size; borders locked).",
    "page": "https://huggingface.co/datasets/nvidia/simready-assets/tree/main/misc_bottle_corked_a01",
    "kind": "object",
-   "group": "Liquids and containers"
+   "group": "Containers and liquids"
   },
   {
    "id": "T06",
@@ -5448,8 +5440,8 @@
    "author": "teacherap123",
    "credit": "\"rfid_keychain_tag__voor_rc522_rfid_module\" by teacherap123 (Sketchfab), https://sketchfab.com/3d-models/rfid-keychain-tag--voor-rc522-rfid-module-2f20c9560b20477ab05e89387dbfc1d5, CC BY 4.0. Modified for the SenseWeaver library: scaled to real size, recentred, compressed, textures resized.",
    "page": "https://sketchfab.com/3d-models/rfid-keychain-tag--voor-rc522-rfid-module-2f20c9560b20477ab05e89387dbfc1d5",
-   "kind": "object",
-   "group": "Tags and cards"
+   "kind": "sensor",
+   "group": "RFID readers, antennas and tags"
   },
   {
    "id": "OBJ-swimming_pool",
@@ -5526,8 +5518,8 @@
    "author": "LordSamueliSolo",
    "credit": "\"Corded Milling Machine FREE\" by LadyLionStudios (Sketchfab), https://sketchfab.com/3d-models/f5236fcf79ac40869f6f4bccb9155ef5, CC BY 4.0, obtained from Objaverse (allenai/objaverse). Changes: scaled to a typical real size (2.5 m largest side), recentred, compressed, textures resized. Further changes: the backdrop sphere removed. Changes 2026-11-12: meshes merged by material; simplified with meshoptimizer (simplifyWithAttributes: normals, UV and colours weigh in; error 0.0005 of each part's size; borders locked).",
    "page": "https://sketchfab.com/3d-models/f5236fcf79ac40869f6f4bccb9155ef5",
-   "kind": "environment",
-   "group": "Industry"
+   "kind": "object",
+   "group": "Machines"
   },
   {
    "id": "PH-old_military_compressor",
@@ -5551,8 +5543,8 @@
    "author": "Brian Speight",
    "credit": "\"Old Military Compressor\" by Brian Speight (Poly Haven), https://polyhaven.com/a/old_military_compressor, CC0 1.0.",
    "page": "https://polyhaven.com/a/old_military_compressor",
-   "kind": "environment",
-   "group": "Industry"
+   "kind": "object",
+   "group": "Machines"
   },
   {
    "id": "PH-plastic_crate_02",
@@ -5582,8 +5574,8 @@
    "author": "Fabi_G",
    "credit": "\"Plastic Crate 02\" by Fabi_G (Poly Haven), https://polyhaven.com/a/plastic_crate_02, CC0 1.0.",
    "page": "https://polyhaven.com/a/plastic_crate_02",
-   "kind": "environment",
-   "group": "Industry"
+   "kind": "object",
+   "group": "Containers and liquids"
   },
   {
    "id": "OBJ-conveyor",
@@ -5611,7 +5603,7 @@
    "credit": "\"Simple rubber conveyor\" by scailman (Sketchfab), https://sketchfab.com/3d-models/0819b51c59c3407cb98f0e2c75029e30, CC BY 4.0, obtained from Objaverse (allenai/objaverse). Changes: scaled to a typical real size (2.13 m largest side), recentred, compressed, textures resized. Further changes: materials converted from specular-glossiness to metal-roughness.",
    "page": "https://sketchfab.com/3d-models/0819b51c59c3407cb98f0e2c75029e30",
    "kind": "environment",
-   "group": "Industry"
+   "group": "Factory fixtures"
   },
   {
    "id": "V25",
@@ -5635,7 +5627,7 @@
    "author": "Jayson Stauffer",
    "credit": "\"6 Axis Industrial Robot Arm\" by Jayson Stauffer (Sketchfab), https://sketchfab.com/3d-models/6-axis-industrial-robot-arm-3ecc74c22c584b2b8295f17dedcdb89f, CC BY 4.0. Changes: painted out the HAN'S ROBOT / 大族机器人 logos in textures/Hansrobottt2_svgBlinn1_baseColor.png (33 areas, 255965 pixels); downscaled textures/Hansrobottt2_svgBlinn1_baseColor.png from 4096x4096 to 2048x2048; downscaled textures/Hansrobottt2_svgBlinn1_metallicRoughness.png from 4096x4096 to 2048x2048; downscaled textures/Hansrobottt2_svgBlinn1_normal.png from 4096x4096 to 2048x2048. Modified for the SenseWeaver library: scaled to real size, recentred, compressed, textures resized.",
    "page": "https://sketchfab.com/3d-models/6-axis-industrial-robot-arm-3ecc74c22c584b2b8295f17dedcdb89f",
-   "kind": "subject",
+   "kind": "device",
    "group": "Vehicles and robots"
   },
   {
@@ -5664,8 +5656,8 @@
    "author": "Jorge Camacho",
    "credit": "\"Barrel 02\" by Jorge Camacho (Poly Haven), https://polyhaven.com/a/Barrel_02, CC0 1.0.",
    "page": "https://polyhaven.com/a/Barrel_02",
-   "kind": "environment",
-   "group": "Industry"
+   "kind": "object",
+   "group": "Containers and liquids"
   },
   {
    "id": "OBJ-euro_pallet",
@@ -5696,8 +5688,8 @@
    "author": "Wittybacon",
    "credit": "\"Euro-pallet\" by wittybacon (Sketchfab), https://sketchfab.com/3d-models/4f38d1e992e94966b6ceb2754cc16a22, CC BY 4.0, obtained from Objaverse (allenai/objaverse). Changes: scaled to a typical real size (1.2 m largest side), recentred, compressed, textures resized.",
    "page": "https://sketchfab.com/3d-models/4f38d1e992e94966b6ceb2754cc16a22",
-   "kind": "environment",
-   "group": "Industry"
+   "kind": "object",
+   "group": "Containers and liquids"
   },
   {
    "id": "PH-cardboard_box_01",
@@ -5731,8 +5723,8 @@
    "author": "Rahul Chaudhary",
    "credit": "\"Cardboard Box 01\" by Rahul Chaudhary (Poly Haven), https://polyhaven.com/a/cardboard_box_01, CC0 1.0.",
    "page": "https://polyhaven.com/a/cardboard_box_01",
-   "kind": "environment",
-   "group": "Industry"
+   "kind": "object",
+   "group": "Containers and liquids"
   },
   {
    "id": "S3D-livox_mid360",
@@ -5756,8 +5748,8 @@
    "author": "SenseWeaver lab",
    "credit": "SenseWeaver lab, written with sand3d",
    "page": null,
-   "kind": "device",
-   "group": "Cameras and LiDAR"
+   "kind": "sensor",
+   "group": "Cameras, LiDAR and light"
   },
   {
    "id": "S3D-aln9640_tag",
@@ -5781,8 +5773,8 @@
    "author": "SenseWeaver lab",
    "credit": "SenseWeaver lab, written with sand3d Changes 2026-11-12: meshes merged by material (the same triangles).",
    "page": null,
-   "kind": "object",
-   "group": "Tags and cards"
+   "kind": "sensor",
+   "group": "RFID readers, antennas and tags"
   },
   {
    "id": "S3D-speedway_r420",
@@ -5806,8 +5798,8 @@
    "author": "SenseWeaver lab",
    "credit": "SenseWeaver lab, written with sand3d",
    "page": null,
-   "kind": "device",
-   "group": "Radio devices"
+   "kind": "sensor",
+   "group": "RFID readers, antennas and tags"
   },
   {
    "id": "PH-industrial_pastic_container",
@@ -5831,8 +5823,8 @@
    "author": "Galo Benivegna",
    "credit": "\"Industrial Plastic Container\" by Galo Benivegna (Poly Haven), https://polyhaven.com/a/industrial_pastic_container, CC0 1.0.",
    "page": "https://polyhaven.com/a/industrial_pastic_container",
-   "kind": "environment",
-   "group": "Industry"
+   "kind": "object",
+   "group": "Containers and liquids"
   },
   {
    "id": "S3D-laird_s9028pcl",
@@ -5857,7 +5849,7 @@
    "credit": "SenseWeaver lab, written with sand3d",
    "page": null,
    "kind": "sensor",
-   "group": "Radio parts"
+   "group": "RFID readers, antennas and tags"
   },
   {
    "id": "PH-tool_cart",
@@ -5889,7 +5881,7 @@
    "credit": "\"Tool Cart\" by Savva Zakharov (Poly Haven), https://polyhaven.com/a/tool_cart, CC0 1.0.",
    "page": "https://polyhaven.com/a/tool_cart",
    "kind": "environment",
-   "group": "Industry"
+   "group": "Factory fixtures"
   },
   {
    "id": "PH-hand_truck",
@@ -5917,7 +5909,7 @@
    "credit": "\"Hand Truck\" by Mutanzom3D (Poly Haven), https://polyhaven.com/a/hand_truck, CC0 1.0.",
    "page": "https://polyhaven.com/a/hand_truck",
    "kind": "environment",
-   "group": "Industry"
+   "group": "Factory fixtures"
   },
   {
    "id": "OBJ-child_car_seat",
@@ -5970,8 +5962,8 @@
    "author": "snrnsrk5",
    "credit": "\"Camera module\" by snrnsrk5 (Sketchfab), https://sketchfab.com/3d-models/camera-module-2dc004cc38af422a9ae05c1d6ff5e7b6, CC BY 4.0. Modified for the SenseWeaver library: scaled to real size, recentred, compressed, textures resized.",
    "page": "https://sketchfab.com/3d-models/camera-module-2dc004cc38af422a9ae05c1d6ff5e7b6",
-   "kind": "device",
-   "group": "Cameras and LiDAR"
+   "kind": "sensor",
+   "group": "Cameras, LiDAR and light"
   },
   {
    "id": "OBJ-front_car_seats",
@@ -6104,7 +6096,7 @@
    "credit": "\"Studio Monitors\" by kylermichaelson (Sketchfab), https://sketchfab.com/3d-models/12b3ce23f32a4aa99cd5ba07330bf086, CC BY 4.0, obtained from Objaverse (allenai/objaverse). Changes: scaled to a typical real size (0.29 m largest side), recentred, compressed, textures resized.",
    "page": "https://sketchfab.com/3d-models/12b3ce23f32a4aa99cd5ba07330bf086",
    "kind": "device",
-   "group": "Speakers"
+   "group": "Speakers and routers"
   },
   {
    "id": "OBJ-tesla_model_3",
@@ -6131,7 +6123,7 @@
    "author": "Ameer Studio",
    "credit": "\"Tesla 2018 Model 3\" by uchiha.321abc (Sketchfab), https://sketchfab.com/3d-models/5ef9b845aaf44203b6d04e2c677e444f, CC BY 4.0, obtained from Objaverse (allenai/objaverse). Changes: scaled to a typical real size (4.69 m largest side), recentred, compressed, textures resized. Changes 2026-11-12: meshes merged by material; simplified with meshoptimizer (simplifyWithAttributes: normals, UV and colours weigh in; error 0.002 of each part's size; borders locked).",
    "page": "https://sketchfab.com/3d-models/5ef9b845aaf44203b6d04e2c677e444f",
-   "kind": "subject",
+   "kind": "device",
    "group": "Vehicles and robots"
   },
   {
@@ -6209,7 +6201,7 @@
    "author": "Annelida",
    "credit": "\"Quadcopter drone\" by Annelida (Sketchfab), https://sketchfab.com/3d-models/quadcopter-drone-ca8f0f70a1014e77a6777dc248e9bf5a, CC BY 4.0. Modified for the SenseWeaver library: scaled to real size, recentred, compressed, textures resized.",
    "page": "https://sketchfab.com/3d-models/quadcopter-drone-ca8f0f70a1014e77a6777dc248e9bf5a",
-   "kind": "subject",
+   "kind": "device",
    "group": "Vehicles and robots"
   },
   {
@@ -6325,8 +6317,8 @@
    "author": "grafgrial",
    "credit": "\"Card RFID/NFC\" by grafgrial (Sketchfab), https://sketchfab.com/3d-models/card-rfidnfc-77b75758cac54200bc9bffc8a74e240f, CC BY 4.0. Changes: removed baseColorTexture, normalTexture from material Mat_Key (a product print with a signature and logo); plain colour instead. Modified for the SenseWeaver library: scaled to real size, recentred, compressed, textures resized.",
    "page": "https://sketchfab.com/3d-models/card-rfidnfc-77b75758cac54200bc9bffc8a74e240f",
-   "kind": "object",
-   "group": "Tags and cards"
+   "kind": "sensor",
+   "group": "RFID readers, antennas and tags"
   },
   {
    "id": "OBJ-cell_tower",
@@ -6426,7 +6418,7 @@
    "credit": "SenseWeaver lab, written with sand3d",
    "page": null,
    "kind": "sensor",
-   "group": "Radio parts"
+   "group": "Radar and radio"
   },
   {
    "id": "OBJ-hay_bales",
@@ -6476,7 +6468,7 @@
    "credit": "SenseWeaver lab, written with sand3d Changes 2026-11-12: meshes merged by material (the same triangles).",
    "page": null,
    "kind": "sensor",
-   "group": "Radio parts"
+   "group": "Radar and radio"
   },
   {
    "id": "OBJ-maize",
@@ -6526,7 +6518,7 @@
    "credit": "SenseWeaver lab, written with sand3d",
    "page": null,
    "kind": "sensor",
-   "group": "Vibration and contact"
+   "group": "Vibration and motion"
   },
   {
    "id": "OBJ-solar_panel",
@@ -6657,8 +6649,8 @@
    "author": "Tr0n",
    "credit": "\"Metal Detector\" by tronlives (Sketchfab), https://sketchfab.com/3d-models/2527ebf908e94ee88d00aad6fa062377, CC BY 4.0, obtained from Objaverse (allenai/objaverse). Changes: scaled to a typical real size (1.25 m largest side), recentred, compressed, textures resized. Changes 2026-11-12: meshes merged by material (the same triangles).",
    "page": "https://sketchfab.com/3d-models/2527ebf908e94ee88d00aad6fa062377",
-   "kind": "device",
-   "group": "Lab and handheld tools"
+   "kind": "sensor",
+   "group": "Magnetic"
   },
   {
    "id": "OBJ-telescope",
@@ -6682,8 +6674,8 @@
    "author": "Francesco Coldesina",
    "credit": "\"Telescope\" by topfrank2013 (Sketchfab), https://sketchfab.com/3d-models/7220b6283360440fbbf8ccff08e25a7f, CC BY 4.0, obtained from Objaverse (allenai/objaverse). Changes: scaled to a typical real size (1.2 m largest side), recentred, compressed, textures resized.",
    "page": "https://sketchfab.com/3d-models/7220b6283360440fbbf8ccff08e25a7f",
-   "kind": "object",
-   "group": "Appliances and electronics"
+   "kind": "sensor",
+   "group": "Lab instruments"
   },
   {
    "id": "PH-wooden_picnic_table",
@@ -6734,8 +6726,8 @@
    "author": "SenseWeaver lab",
    "credit": "SenseWeaver lab, written with sand3d",
    "page": null,
-   "kind": "device",
-   "group": "Underwater"
+   "kind": "sensor",
+   "group": "Acoustic and ultrasound"
   },
   {
    "id": "S3D-hydrophone",
@@ -6759,8 +6751,8 @@
    "author": "SenseWeaver lab",
    "credit": "SenseWeaver lab, written with sand3d",
    "page": null,
-   "kind": "device",
-   "group": "Underwater"
+   "kind": "sensor",
+   "group": "Acoustic and ultrasound"
   },
   {
    "id": "SR-structure_ceiling_a01",

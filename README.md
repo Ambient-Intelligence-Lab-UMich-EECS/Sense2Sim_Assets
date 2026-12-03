@@ -25,7 +25,23 @@ This static site shows every 3D model of the SenseWeaver asset pack, version 202
 
 ## How the types are set
 
-The type comes from the pack's `slot` for the model (for example, `imu` and `ultrasound` go to Sensors, `radar` and `phone` go to Devices, `body` and `animal` go to Subjects). Thirteen models are set one by one, because their slot puts them in the wrong type: for example, the car seats and the steering wheel go to Environment, and the horseshoe magnet and the hard disks go to Objects.
+The type tells what the thing is. It does not tell the role that the thing has in one scene. There are five types:
+
+- **Sensors**: Hardware made to sense or measure: it sends or receives the sensing signal, whether a bare part, a board or a whole unit.
+- **Devices**: Products and platforms whose main job is not sensing but which carry the sensors or radios a paper uses.
+- **Subjects**: Living beings that are sensed: people, body parts, organs and animals.
+- **Objects**: Non-living things that are sensed, held or touched.
+- **Environment**: The fixed parts that make the setting, where signals travel and reflect.
+
+To find the type of a model, use these questions in this order. The first "yes" gives the type:
+
+1. Is the thing living? Then it is in Subjects.
+2. Is the thing made to sense or to measure? Then it is in Sensors.
+3. Is the thing a product or a platform that carries sensors? Or is it an electronic thing that a person wears on the body? Then it is in Devices.
+4. Is the thing not living, and is it sensed, held or touched? Then it is in Objects.
+5. Is the thing a fixed part of the setting? Then it is in Environment.
+
+The list of the types is `tools/board/asset-kinds.json` in the senseweaver-models repository. It gives the type and the group of each model. If a model is not in the list yet, the model gets the type of its slot in the pack (`by_slot` in the same file).
 
 ## How the rooms are set
 

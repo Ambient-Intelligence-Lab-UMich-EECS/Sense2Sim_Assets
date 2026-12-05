@@ -1,4 +1,4 @@
-// The 3D Assets site's copy of the Sense2Sim entrance (pages/*/entrance.js of Sense2Sim_Universe) with one more
+// The 3D Assets site's copy of the Sense2Sim entrance (pages/*/entrance.js of Sense2Sim-Hub) with one more
 // shape, data-shape="assets": a gallery of everyday objects (chair, desk and lamp, sofa, car, plant, bed, person,
 // ball) on round turntables, each object gathering out of the dust one after another (Brian, 2026-11-23: the
 // assets page loads with an animation like the World and the Universe).
